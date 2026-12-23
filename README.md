@@ -1,3 +1,5 @@
+> **NEW — PAI public beta (2026-12):** a working personal memory you run on your own computer and hand to any AI. Try it in 2 minutes: [`beta/`](beta/README.md). Feedback wanted: [open an issue](https://github.com/tantanpq/pai/issues/new/choose).
+
 > **STATUS - 2026-10-30: This repository is the maintained public face of PAI's Open Foundation, refreshed on 2026-10-30.**
 > This repository publishes four bounded executable source packages. Public capability claims are limited to the code, tests and synthetic benchmarks included here. Private runtime descriptions and related-site links are not audited results from this repository.
 

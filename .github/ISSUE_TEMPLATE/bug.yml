@@ -1,0 +1,14 @@
+name: Something is wrong
+description: PAI broke, answered wrong, or install failed
+labels: [bug]
+body:
+  - type: textarea
+    attributes: {label: What did you do?}
+    validations: {required: true}
+  - type: textarea
+    attributes: {label: What happened, and what did you expect?}
+    validations: {required: true}
+  - type: textarea
+    attributes: {label: pai doctor output (the [FAIL] lines are enough), render: text}
+  - type: input
+    attributes: {label: OS and PAI version}
