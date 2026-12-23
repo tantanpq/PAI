@@ -1,0 +1,38 @@
+# PAI — your own memory for any AI
+
+**Public beta.** PAI keeps what you want your AI to remember on your own computer, with a source and a date for every fact, and hands it to whichever AI you use (ChatGPT, Claude, a CLI agent). Change AI and PAI stays with you.
+
+What it does today:
+- `pai add` / `pai replace`: write down a fact or a decision; a newer one replaces an older one and the history stays.
+- `pai recall` / `pai boot`: what your AI reads before it answers, with sources it can check (`pai verify`).
+- `pai lite export`: two files you drop into a ChatGPT or Claude Project, no install needed on their side.
+- Notes an AI writes through `pai add` wait for you: they are not recalled until you approve them (`pai pending notes`, `pai pending approve Q-0001`). This holds unapproved text back by default; it is not a guarantee against prompt injection.
+- `pai feedback`, `pai lesson`: PAI learns from your corrections and feedback, on your machine only.
+- `pai update`: install a new version; if it breaks `pai doctor`, PAI goes back to the old one by itself.
+
+PAI can also notice a wish you repeat and suggest it as a rule. Treat that as a hint only: in our test it caught 22 of 60 labelled cases.
+
+Nothing here uses the network. Your data lives in `~/.pai` (or `$PAI_HOME`).
+
+## Try it (2 minutes, Python 3.10+)
+```sh
+git clone https://github.com/tantanpq/pai.git && cd pai/beta
+python pai.py init
+python pai.py add "Garden" "Water the plants on Wednesday." --decision
+python pai.py recall "water"
+python pai.py doctor
+```
+Windows installer (no admin): see [packages/installer/README.en.md](packages/installer/README.en.md) · Tiếng Việt: [README.vi.md](packages/installer/README.vi.md).
+
+## Help make it better
+This is a beta. We want to hear what breaks and what you wish it did.
+- Something wrong: open an [issue](https://github.com/tantanpq/pai/issues/new/choose), or run `pai feedback "..."` then `pai feedback export feedback.json --all` and attach the file. It holds only the feedback you chose and doctor's OK/FAIL lines, never what you wrote into PAI.
+- Ideas and questions: [Discussions](https://github.com/tantanpq/pai/discussions).
+- See [CONTRIBUTING.md](../CONTRIBUTING.md).
+
+## Tests
+```sh
+CABINET_CLAIMREG_PATH=vendor/claimreg.py python -I -m unittest discover -s packages/capsule/tests
+```
+
+This folder is MIT licensed (see [LICENSE](LICENSE)); the rest of the repository follows [LICENSE.md](../LICENSE.md).

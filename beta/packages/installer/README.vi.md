@@ -1,0 +1,80 @@
+# PAI — trí nhớ riêng cho trợ lý AI của bạn
+
+PAI giữ những điều bạn muốn trợ lý AI nhớ: các sự thật, quyết định và việc đang làm. Mọi thứ nằm **trên máy của bạn**. PAI không có máy chủ, không cần tài khoản, không gửi dữ liệu đi đâu. Chỉ những tệp bạn tự tải lên ChatGPT hay Claude mới rời khỏi máy.
+
+## 1. Cài đặt (khoảng 5 phút, không cần quyền admin)
+1. Cài Python 3.10 trở lên từ https://www.python.org/downloads/. Khi cài, nhớ tick **"Add python.exe to PATH"**.
+2. Giải nén tệp `PAI-x.y.z.zip`, ví dụ ra màn hình Desktop.
+3. Mở thư mục `PAI` vừa giải nén. Bấm chuột phải vào chỗ trống, chọn **Open in Terminal** (hoặc mở PowerShell trong thư mục đó), rồi gõ:
+   ```
+   powershell -ExecutionPolicy Bypass -File install.ps1
+   ```
+4. Đóng cửa sổ Terminal và mở lại một cửa sổ mới, rồi gõ:
+   ```
+   pai init
+   pai doctor
+   ```
+   Nếu `pai doctor` báo toàn `[OK]` là xong. Một dòng `[WARN] time zones` cũng không sao.
+
+Muốn PAI tự làm mới tệp PAI Lite mỗi đêm thì cài bằng `install.ps1 -NightlyTask`. Tác vụ này chạy ẩn, chạy dưới tên bạn và chỉ đụng tới thư mục PAI của bạn. Không thêm tuỳ chọn này thì PAI không tạo tác vụ nào.
+
+## 2. Ghi điều cần nhớ
+```
+pai add "Nhà" "Wifi nhà đổi mật khẩu vào 01/12."
+pai add "Du lịch" "Chốt: đi Đà Lạt tuần đầu tháng 3." --decision
+pai replace C-0002 "Chốt: dời sang tuần thứ hai tháng 3."
+```
+**Khi AI ghi thay bạn.** Dòng bạn tự gõ trong terminal là lời của bạn. Dòng do ứng dụng AI ghi qua `pai add` được giữ riêng: trợ lý không đọc lại chúng cho tới khi bạn duyệt. Xem bằng `pai pending notes`, duyệt bằng `pai pending approve C-0005`. AI không thể thay lời bạn đã nói, không tự chốt quyết định, không tự đặt quy tắc. Nội dung lấy từ web hay email luôn phải chờ bạn:
+
+```
+pai pending                    # xem những gì đang chờ
+pai pending approve Q-0001     # hoặc: reject
+```
+
+**Dọn dẹp.** `pai lint` liệt kê chỗ mâu thuẫn, điều đã cũ và mã trỏ sai; lệnh này không sửa gì. `pai forget C-0001 --purge --yes` xoá hẳn câu chữ và báo nếu còn tệp nào chứa nó (không gồm bản sao lưu và tệp bạn đã tải lên ứng dụng chat).
+
+**Quy tắc.** `pai rule add "Báo cáo viết ngắn"` đặt một quy tắc lâu dài. Nếu bạn bật `pai capture on`, PAI giữ lại câu bạn gõ (chỉ trên máy này, 90 ngày, đã bỏ mật khẩu) và đề xuất quy tắc khi bạn nhắc cùng một ý ở 3 phiên. Bạn ký bằng `pai rule confirm R-0001`. Tính năng này tắt cho tới khi bạn bật.
+
+Mỗi dòng ghi vào có một mã như `C-0001`. Khi bạn `replace`, bản cũ vẫn được giữ lại và đánh dấu là đã bị thay. Nhờ vậy trợ lý biết đâu là bản hiện hành, đâu là lịch sử.
+
+Đừng ghi mật khẩu, mã OTP hay số thẻ vào PAI.
+
+## 3. Lấy lại từ lịch sử chat cũ (tuỳ chọn, làm trên máy)
+1. Tải bản xuất dữ liệu (export) từ ChatGPT: Settings → Data controls → Export. Với Claude: Settings → Privacy → Export data. Bạn sẽ nhận một tệp .zip.
+2. Gõ:
+   ```
+   pai chats import $env:USERPROFILE\Downloads\export.zip
+   ```
+3. Mở tệp `%USERPROFILE%\.pai\inbox\chats.md`. Đây là danh sách các cuộc chat, kèm câu hỏi đầu tiên của mỗi cuộc. Thấy điều gì đáng nhớ thì tự `pai add`. PAI không tự biến chat thành dữ liệu, và danh sách này không bao giờ được gửi đi.
+
+## 4. Dùng với ChatGPT hoặc Claude (PAI Lite)
+```
+pai lite export --out $env:USERPROFILE\Desktop\PAI-Lite
+```
+Lệnh này tạo bốn tệp trong thư mục `PAI-Lite`:
+- `PROJECT_INSTRUCTIONS.txt`: dán vào phần Instructions của Project;
+- `START.md` và `PAI_CONTEXT.md`: tải lên Project;
+- `SELF_CHECK.md`: **giữ lại trên máy**. Đây là 5 câu hỏi kèm đáp án để bạn kiểm tra trợ lý trả lời đúng hay chưa.
+
+Làm như sau:
+1. Tạo một Project riêng trong ChatGPT hoặc Claude, không chia sẻ cho ai.
+2. Dán `PROJECT_INSTRUCTIONS.txt` vào phần Instructions.
+3. Tải lên `START.md` và `PAI_CONTEXT.md`.
+4. Hỏi lần lượt 5 câu trong `SELF_CHECK.md`. Đạt khi trả lời đúng cả 5 câu, kèm mã [ID].
+
+Mỗi khi bạn ghi thêm điều mới, chạy lại lệnh export (hoặc để tác vụ mỗi đêm làm, tệp nằm ở `%USERPROFILE%\.pai\lite\latest`). Sau đó thay `PAI_CONTEXT.md` cũ trong Project bằng bản mới. Đừng để hai bản cùng lúc.
+
+## Góp ý và cập nhật
+- Thấy PAI trả lời sai hoặc thiếu: `pai feedback "điều bạn muốn nói"`. Có thể thêm `--kind good|bug|idea`. Góp ý chỉ lưu trên máy bạn.
+- Khi bạn sửa một điều PAI đã nhớ bằng `pai replace`, PAI tự ghi lại là một lần sửa để rút kinh nghiệm.
+- Muốn gửi góp ý cho người đưa bạn PAI: `pai feedback export gop-y.json --all` (hoặc `--ids F-0001,F-0002`). File này chỉ chứa góp ý bạn chọn và kết quả OK/FAIL của doctor, không có nội dung bạn đã ghi. Gửi hay không là do bạn.
+- Có bản mới: `pai update check PAI-x.y.z.zip`, rồi `pai update apply PAI-x.y.z.zip`. Nếu bản mới làm `pai doctor` báo lỗi mới, PAI tự quay về bản cũ. Muốn tự quay lại: `pai update rollback`. Dữ liệu của bạn không bị đụng tới.
+
+## 5. Gỡ cài đặt
+```
+powershell -ExecutionPolicy Bypass -File $env:LOCALAPPDATA\PAI\uninstall.ps1
+```
+Lệnh này gỡ chương trình, tác vụ mỗi đêm và mục PATH. **Dữ liệu của bạn** trong `%USERPROFILE%\.pai` vẫn được giữ. Muốn xoá hẳn thì bạn tự xoá thư mục đó.
+
+## Khi có lỗi
+Chạy `pai doctor` rồi gửi những dòng báo `[FAIL]` cho người đã đưa bạn PAI. Những dòng này không chứa nội dung bạn đã ghi.

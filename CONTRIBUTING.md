@@ -47,3 +47,9 @@ Passing focused tests does not authorize unrelated composition changes. See [`sk
 ## Licensing
 
 Do not assume that public visibility alone grants a software license. Contributions that introduce reusable software must wait for the repository/component's explicit software licensing policy. Third-party material must carry clear rights and attribution.
+
+## PAI beta feedback
+
+The [`beta/`](beta/README.md) package is the first runnable PAI for anyone. The most useful contribution is a real report: what you tried, what you expected, what happened. Use the issue forms. Never paste private notes: `pai feedback export` writes a file with only the feedback you chose and doctor's OK/FAIL lines.
+
+Lessons (`pai lesson`) need evidence: your own feedback, a recorded correction, or your verbatim words. Sharing lessons is off by default; turning it on only marks lessons as shareable, it uploads nothing. Beta code is Python standard library only; run its tests before a pull request.
