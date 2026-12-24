@@ -26,6 +26,7 @@ Windows installer (no admin): see [packages/installer/README.en.md](packages/ins
 
 ## Help make it better
 This is a beta. We want to hear what breaks and what you wish it did.
+- Used it for a week? Fill in the [Trial report](https://github.com/tantanpq/PAI/issues/new?template=trial-report.yml) (about 3 minutes, never asks for anything you wrote into PAI).
 - Something wrong: open an [issue](https://github.com/tantanpq/pai/issues/new/choose), or run `pai feedback "..."` then `pai feedback export feedback.json --all` and attach the file. It holds only the feedback you chose and doctor's OK/FAIL lines, never what you wrote into PAI.
 - Ideas and questions: [Discussions](https://github.com/tantanpq/pai/discussions).
 - See [CONTRIBUTING.md](../CONTRIBUTING.md).

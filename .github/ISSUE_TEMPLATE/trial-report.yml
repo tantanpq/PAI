@@ -1,0 +1,74 @@
+name: Trial report (after 7 days)
+description: Tell us how PAI went after a week of real use
+title: "[Trial] "
+labels: [trial-report]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for trying PAI for a week. Do not paste private notes. If you want to share numbers, `pai learn status` prints counts only.
+  - type: dropdown
+    id: install
+    attributes:
+      label: Did the install work?
+      options: ["Yes, first try", "Yes, after a fix", "No"]
+    validations:
+      required: true
+  - type: input
+    id: install_time
+    attributes:
+      label: "About how long did install take (minutes)?"
+  - type: checkboxes
+    id: ai
+    attributes:
+      label: Which AI did you use PAI with?
+      options:
+        - label: ChatGPT (PAI Lite files in a Project)
+        - label: Claude (Project or Claude Code)
+        - label: A CLI agent (Codex, Gemini, other)
+        - label: Other
+  - type: dropdown
+    id: days
+    attributes:
+      label: On how many of the 7 days did you use it?
+      options: ["0-1", "2-3", "4-5", "6-7"]
+    validations:
+      required: true
+  - type: dropdown
+    id: recall
+    attributes:
+      label: When your AI used PAI, how often was what it remembered right?
+      options: ["Almost always", "Mostly", "About half", "Rarely", "Did not get that far"]
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: "One time it got something wrong or missed it (no private details)"
+  - type: dropdown
+    id: keep
+    attributes:
+      label: Will you keep using PAI?
+      options: ["Yes", "Maybe", "No"]
+    validations:
+      required: true
+  - type: textarea
+    id: missing
+    attributes:
+      label: "The one thing missing that would make PAI worth it for you"
+    validations:
+      required: true
+  - type: dropdown
+    id: pay
+    attributes:
+      label: If PAI kept getting better, would you pay for help setting it up or for extra packs?
+      options: ["Yes", "Maybe", "No", "Prefer not to say"]
+  - type: textarea
+    id: status
+    attributes:
+      label: "Optional: output of `pai learn status` (counts only)"
+      render: json
+  - type: input
+    id: os
+    attributes:
+      label: "OS and PAI version"
