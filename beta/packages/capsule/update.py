@@ -67,7 +67,7 @@ def _vtuple(v):
 
 
 def _installed(root):
-    out = {"version": "0.0.0", "capsule_schema": None}
+    out = {"version": "0.0.0", "capsule_schema": None, "modules": {}}
     p = os.path.join(root, "VERSION")
     if os.path.isfile(p):
         with open(p, encoding="utf-8") as f:
@@ -75,7 +75,9 @@ def _installed(root):
     p = os.path.join(root, "MANIFEST.json")
     if os.path.isfile(p):
         with open(p, encoding="utf-8") as f:
-            out["capsule_schema"] = json.load(f).get("capsule_schema")
+            man = json.load(f)
+        out["capsule_schema"] = man.get("capsule_schema")
+        out["modules"] = man.get("modules") or {}
     if not out["capsule_schema"]:
         sys.path.insert(0, HERE)
         import capsule
@@ -140,6 +142,11 @@ def check(zip_path, root=None):
     if root:
         inst = _installed(root)
         res["installed"] = inst["version"]
+        new_m = man.get("modules") or {}     # absent in releases before it
+        res["modules_changed"] = {
+            m: f"{inst['modules'].get(m, 'new')} -> {new_m.get(m, 'removed')}"
+            for m in sorted(set(new_m) | set(inst["modules"]))
+            if new_m.get(m) != inst["modules"].get(m)}
         signers = os.path.join(root, "app", SIGNERS)
         new_major = (res["capsule_schema"] or "1").split(".")[0]
         old_major = str(inst["capsule_schema"]).split(".")[0]

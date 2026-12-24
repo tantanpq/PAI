@@ -5,7 +5,7 @@
 What it does today:
 - `pai add` / `pai replace`: write down a fact or a decision; a newer one replaces an older one and the history stays.
 - `pai recall` / `pai boot`: what your AI reads before it answers, with sources it can check (`pai verify`).
-- `pai lite export`: two files you drop into a ChatGPT or Claude Project, no install needed on their side.
+- `pai lite export --lang en`: files for a ChatGPT or Claude Project, no install needed on their side. It writes four: two to upload (`START.md`, `PAI_CONTEXT.md`), one to paste into the Project instructions (`PROJECT_INSTRUCTIONS.txt`), and one to keep for yourself (`SELF_CHECK.md`, the answers to check the assistant).
 - Notes an AI writes through `pai add` wait for you: they are not recalled until you approve them (`pai pending notes`, `pai pending approve Q-0001`). This holds unapproved text back by default; it is not a guarantee against prompt injection.
 - `pai feedback`, `pai lesson`: PAI learns from your corrections and feedback, on your machine only.
 - `pai update`: install a new version; if it breaks `pai doctor`, PAI goes back to the old one by itself.
@@ -22,7 +22,10 @@ python pai.py add "Garden" "Water the plants on Wednesday." --decision
 python pai.py recall "water"
 python pai.py doctor
 ```
-Windows installer (no admin): see [packages/installer/README.en.md](packages/installer/README.en.md) · Tiếng Việt: [README.vi.md](packages/installer/README.vi.md).
+In a terminal the answers are short lines (`[C-0001] 2026-12-24  Water the plants on Wednesday.`); add `--json` for the full record.
+
+If an AI agent runs these commands for you (no terminal attached), `pai add` answers with a waiting `Q-` id and `pai recall` will not find it until you approve it: `python pai.py pending notes`, then `python pai.py pending approve Q-0001`.
+Windows installer (no admin): download `PAI-0.2.0.zip` from [Releases](https://github.com/tantanpq/PAI/releases), then see [packages/installer/README.en.md](packages/installer/README.en.md) · Tiếng Việt: [README.vi.md](packages/installer/README.vi.md).
 
 ## Help make it better
 This is a beta. We want to hear what breaks and what you wish it did.

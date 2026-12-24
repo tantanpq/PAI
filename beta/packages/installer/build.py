@@ -22,7 +22,12 @@ import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PACKAGES = os.path.dirname(HERE)
-VERSION = "0.1.0"
+with open(os.path.join(PACKAGES, "modules.json"), encoding="utf-8") as _f:
+    _REGISTRY = json.load(_f)
+# the release version is bumped with: python mod.py bump product ...
+VERSION = _REGISTRY["product"]["version"]
+MODULES = {m: d["version"] for m, d in _REGISTRY["modules"].items()
+           if d["scope"] == "product"}
 
 PRODUCT = {
     # harness/ (HOME seat prompts), skills (HOME catalog), act.py (HOME
@@ -111,7 +116,8 @@ def build(out, claimreg=None, channel="stable", sign_key=None):
         put("VERSION", (VERSION + "\n").encode())
         man = {"product": "pai", "version": VERSION, "channel": channel,
                "capsule_schema": _capsule_schema(),
-               "claim_module_sha256": sha, "files": files}
+               "claim_module_sha256": sha, "modules": MODULES,
+               "files": files}
         mbytes = json.dumps(man, indent=1).encode("utf-8")
         put("MANIFEST.json", mbytes)
         if sign_key:

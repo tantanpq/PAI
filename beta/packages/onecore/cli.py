@@ -137,7 +137,12 @@ def main(argv=None):
     if argv[:1] and argv[0] in LEARN_CMDS:
         _capsule()
         if argv[0] in ("rule", "capture", "lint"):
-            mod = __import__({"rule": "rules"}.get(argv[0], argv[0]))
+            if argv[0] == "rule":
+                import rules as mod
+            elif argv[0] == "capture":
+                import capture as mod
+            else:
+                import lint as mod
             return mod.main(argv[1:], cfg_arg or default_config(),
                             pai_home())
         import learn
@@ -159,6 +164,13 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog="onecore",
                                  description="PAI One Core read verbs")
     ap.add_argument("--config", default=default_config())
+    fmt = ap.add_mutually_exclusive_group()
+    fmt.add_argument("--json", dest="fmt", action="store_const",
+                     const="json", help="print the full JSON envelope "
+                     "(the default when output is not a terminal)")
+    fmt.add_argument("--text", dest="fmt", action="store_const",
+                     const="text", help="print a short readable answer "
+                     "(the default in a terminal)")
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("boot")
     p.add_argument("--domain")
@@ -199,10 +211,62 @@ def main(argv=None):
         session_id=os.environ.get("PAI_SESSION_ID"),
         turn_id=int(turn) if turn.isdigit() else 1)
     env = engine.Engine(cfg).call(verb, session, inp)
-    out = jcs.canonicalize(env) + b"\n"
-    sys.stdout.buffer.write(out)
-    sys.stdout.buffer.flush()
+    fmt = args.fmt or ("text" if sys.stdout.isatty() else "json")
+    if fmt == "text":
+        sys.stdout.write(render_text(args.cmd, env) + "\n")
+        sys.stdout.flush()
+    else:
+        out = jcs.canonicalize(env) + b"\n"
+        sys.stdout.buffer.write(out)
+        sys.stdout.buffer.flush()
     return {"ERROR": 2, "NO_ACCESS": 3}.get(env["status"], 0)
+
+
+def _id(ref):
+    return (ref or "").split(":", 1)[-1]
+
+
+def render_text(cmd, env):
+    """A short answer for a person in a terminal: text, ID, date. The
+    JSON envelope (stores, revisions, rights) stays behind --json."""
+    st = env.get("status")
+    if st in ("ERROR", "NO_ACCESS"):
+        err = env.get("error") or {}
+        return f"{st}: {err.get('message') or err.get('code') or ''}".strip()
+    data = env.get("data") or {}
+    lines = []
+    if cmd == "recall" or "hits" in data:
+        hits = data.get("hits") or []
+        for h in hits:
+            day = (h.get("valid_from") or "")[:10]
+            lines.append(f"[{_id(h.get('ref'))}] {day}  {h.get('text', '')}"
+                         .rstrip())
+        if not hits:
+            lines.append("No match.")
+        total = data.get("total")
+        if isinstance(total, int) and total > len(hits):
+            lines.append(f"({total - len(hits)} more: add --max-hits)")
+        for c in data.get("conflicts") or []:
+            lines.append(f"conflict: {c}")
+    elif cmd == "boot" or "card" in data:
+        card = data.get("card") or ""
+        head, sep, health = card.partition("Sức khoẻ nguồn:\n")
+        lines.append(head.rstrip())
+        # store names are internal; a person only needs to hear about a
+        # source that is set up and not OK (one never set up is not news)
+        bad = [ln.strip("- ").split(" (")[0] for ln in health.split("\n")
+               if ln.startswith("- ") and ": OK" not in ln
+               and "(not-configured)" not in ln]
+        lines.append("" if not sep else
+                     ("Sources: OK" if not bad else
+                      "Sources not OK: " + ", ".join(bad)
+                      + " (run: pai verify --system)"))
+    else:
+        lines.append(json.dumps(data, ensure_ascii=False, indent=1))
+    if st not in ("OK",):
+        lines.append(f"status: {st}")
+    lines.append("(full details: --json)")
+    return "\n".join(lines)
 
 
 if __name__ == "__main__":

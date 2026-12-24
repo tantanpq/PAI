@@ -124,7 +124,7 @@ class TestLearn(unittest.TestCase):
 
 
 def make_release(path, version, app_files, capsule_schema="1.0.0",
-                 tamper=None, extra=None, sig=None):
+                 tamper=None, extra=None, sig=None, modules=None):
     files = []
     with zipfile.ZipFile(path, "w") as z:
         for rel, data in app_files.items():
@@ -140,6 +140,8 @@ def make_release(path, version, app_files, capsule_schema="1.0.0",
             files[0]["sha256"] = "0" * 64
         man = {"product": "pai", "version": version, "channel": "stable",
                "capsule_schema": capsule_schema, "files": files}
+        if modules is not None:
+            man["modules"] = modules
         z.writestr("PAI/MANIFEST.json", json.dumps(man))
         if sig is not None:
             z.writestr("PAI/MANIFEST.json.sig", sig)
@@ -180,6 +182,20 @@ class TestUpdate(unittest.TestCase):
         self.assertTrue(r["ok"])
         self.assertTrue(r["newer"])
         self.assertEqual(r["signature"], "UNSIGNED")
+
+    def test_check_lists_changed_modules(self):
+        # a release made before module versions says nothing wrong
+        self.assertEqual(U.check(self.zip(), self.root)[0]
+                         ["modules_changed"], {})
+        with open(os.path.join(self.root, "MANIFEST.json"), "w") as f:
+            json.dump({"version": "0.1.0", "capsule_schema": "1.0.0",
+                       "modules": {"a": "1.0.0", "b": "1.0.0",
+                                   "old": "1.0.0"}}, f)
+        z = self.zip("0.3.0", modules={"a": "1.0.1", "b": "1.0.0",
+                                       "c": "1.0.0"})
+        self.assertEqual(U.check(z, self.root)[0]["modules_changed"],
+                         {"a": "1.0.0 -> 1.0.1", "c": "new -> 1.0.0",
+                          "old": "1.0.0 -> removed"})
 
     def test_check_refuses_tamper_unsafe_and_schema(self):
         self.assertFalse(U.check(self.zip(tamper=True), self.root)[0]["ok"])
