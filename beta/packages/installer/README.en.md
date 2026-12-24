@@ -49,7 +49,7 @@ Never put passwords, one-time codes or card numbers into PAI.
 
 ## 4. Use it with ChatGPT or Claude (PAI Lite)
 ```
-pai lite export --out $env:USERPROFILE\Desktop\PAI-Lite
+pai lite export --lang en --out $env:USERPROFILE\Desktop\PAI-Lite
 ```
 This writes four files into the `PAI-Lite` folder:
 - `PROJECT_INSTRUCTIONS.txt`: paste it into the Project instructions;

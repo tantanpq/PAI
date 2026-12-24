@@ -1,0 +1,510 @@
+{
+ "schema": "pai-modules/v1",
+ "rule": "One owner per file. Find the module with `python mod.py where`, change only that module, bump its version, run `python mod.py test --changed` and `python mod.py check --base origin/main`.",
+ "product": {
+  "version": "0.1.0",
+  "note": "first tester build"
+ },
+ "modules": {
+  "core-base": {
+   "version": "1.0.0",
+   "note": "baseline of the module registry",
+   "scope": "product",
+   "what": "Error types, UTC time, Session, config file, ref splitting, canonical JSON.",
+   "fix_here": [
+    "config file not loaded",
+    "wrong time zone or timestamp",
+    "trace_path problem",
+    "E_AUTH session",
+    "canonical JSON bytes differ",
+    "sai giờ",
+    "không đọc được config"
+   ],
+   "files": [
+    "packages/onecore/oc_base.py",
+    "packages/onecore/jcs.py"
+   ],
+   "tests": [
+    "packages/onecore/tests/test_jcs.py"
+   ]
+  },
+  "core-lexicon": {
+   "version": "1.0.0",
+   "note": "baseline of the module registry",
+   "scope": "product",
+   "what": "Accent folding, tokens, VI/EN aliases and gloss, IDF ranking.",
+   "fix_here": [
+    "recall does not find a Vietnamese question",
+    "wrong ranking order",
+    "missing translation or alias",
+    "gloss",
+    "hỏi tiếng Việt không ra",
+    "tìm không thấy",
+    "xếp hạng sai",
+    "thiếu từ dịch"
+   ],
+   "files": [
+    "packages/onecore/oc_lexicon.py",
+    "packages/onecore/gloss_vi_en.tsv"
+   ],
+   "tests": [
+    "packages/onecore/tests/test_recall_vi.py"
+   ]
+  },
+  "core-stores": {
+   "version": "1.0.0",
+   "note": "baseline of the module registry",
+   "scope": "product",
+   "what": "Reads claim register, spine, run-loop registry and chief, read-only.",
+   "fix_here": [
+    "E_SOURCE_DOWN",
+    "E_PIN_MISMATCH",
+    "store not found",
+    "telemetry counted as open work",
+    "spine.db schema",
+    "claims.jsonl unreadable",
+    "không đọc được sổ claim",
+    "kho dữ liệu lỗi"
+   ],
+   "files": [
+    "packages/onecore/oc_stores.py"
+   ],
+   "tests": [
+    "packages/onecore/tests/test_telemetry.py",
+    "packages/onecore/tests/test_contract.py"
+   ]
+  },
+  "core-rights": {
+   "version": "1.0.0",
+   "note": "baseline of the module registry",
+   "scope": "product",
+   "what": "The one authorize() gate and ref redaction.",
+   "fix_here": [
+    "private item leaked",
+    "NO_ACCESS",
+    "ref-redacted",
+    "forgotten item still shown",
+    "lộ dữ liệu riêng",
+    "không có quyền đọc",
+    "đã xóa mà vẫn hiện"
+   ],
+   "files": [
+    "packages/onecore/oc_rights.py"
+   ],
+   "tests": [
+    "packages/onecore/tests/test_review_fixes.py",
+    "packages/onecore/tests/test_final_review.py"
+   ]
+  },
+  "core-items": {
+   "version": "1.0.0",
+   "note": "baseline of the module registry",
+   "scope": "product",
+   "what": "Turns one claim or task into a hit: text, state, owner, dates.",
+   "fix_here": [
+    "wrong task state or owner in a hit",
+    "valid_to or superseded_by wrong",
+    "trust label missing on a hit",
+    "trạng thái việc sai",
+    "sai chủ việc"
+   ],
+   "files": [
+    "packages/onecore/oc_items.py"
+   ],
+   "tests": [
+    "packages/onecore/tests/test_latest_claims.py",
+    "packages/onecore/tests/test_review_fixes.py"
+   ]
+  },
+  "core-recall": {
+   "version": "1.0.0",
+   "note": "baseline of the module registry",
+   "scope": "product",
+   "what": "The pai_recall verb: query, subject, open items, latest claims, paging.",
+   "fix_here": [
+    "recall result cut or paged wrong",
+    "open_items list wrong",
+    "latest_claims wrong",
+    "cursor",
+    "max_bytes",
+    "unapproved note shown",
+    "tra cứu thiếu kết quả",
+    "danh sách việc đang mở sai",
+    "pai recall"
+   ],
+   "files": [
+    "packages/onecore/oc_recall.py"
+   ],
+   "tests": [
+    "packages/onecore/tests/test_open_items.py",
+    "packages/onecore/tests/test_latest_claims.py",
+    "packages/onecore/tests/test_trust_rules_boot.py",
+    "packages/onecore/tests/test_contract.py"
+   ],
+   "also": [
+    "core-items"
+   ]
+  },
+  "core-boot": {
+   "version": "1.0.0",
+   "note": "baseline of the module registry",
+   "scope": "product",
+   "what": "The pai_boot verb: the boot card and its byte budget.",
+   "fix_here": [
+    "boot card missing a section",
+    "CARD section",
+    "boot card too long",
+    "rule not on the boot card",
+    "thẻ boot thiếu",
+    "thẻ khởi động sai",
+    "pai boot"
+   ],
+   "files": [
+    "packages/onecore/oc_boot.py"
+   ],
+   "tests": [
+    "packages/onecore/tests/test_trust_rules_boot.py",
+    "packages/onecore/tests/test_contract.py"
+   ],
+   "also": [
+    "core-items"
+   ]
+  },
+  "core-verify": {
+   "version": "1.0.0",
+   "note": "baseline of the module registry",
+   "scope": "product",
+   "what": "The pai_verify verb: evidence and lifecycle of one ref, system health.",
+   "fix_here": [
+    "verify says wrong lifecycle",
+    "evidence missing",
+    "verify --system",
+    "stale store report",
+    "kiểm chứng sai",
+    "trạng thái hệ thống sai",
+    "pai verify"
+   ],
+   "files": [
+    "packages/onecore/oc_verify.py"
+   ],
+   "tests": [
+    "packages/onecore/tests/test_contract.py",
+    "packages/onecore/tests/test_review_fixes.py"
+   ]
+  },
+  "core-engine": {
+   "version": "1.0.0",
+   "note": "baseline of the module registry",
+   "scope": "product",
+   "what": "Joins the core modules: snapshot, status matrix, envelope, trace. Public door: engine.Engine.call.",
+   "fix_here": [
+    "wrong status OK/PARTIAL/STALE",
+    "envelope or schema mismatch",
+    "trace not written",
+    "E_INTERNAL",
+    "sai trạng thái trả về"
+   ],
+   "files": [
+    "packages/onecore/engine.py",
+    "packages/onecore/pai.schema.v1.json",
+    "packages/onecore/tools/gen_schema.py",
+    "packages/onecore/README.md"
+   ],
+   "tests": [
+    "packages/onecore/tests/test_contract.py",
+    "packages/onecore/tests/test_spec_29.py",
+    "packages/onecore/tests/test_review_fixes.py",
+    "packages/onecore/tests/test_final_review.py",
+    "packages/onecore/tests/onecore_fixture.py",
+    "packages/onecore/tests/schema_validator.py",
+    "packages/onecore/tests/fixtures/"
+   ]
+  },
+  "doors": {
+   "version": "1.1.0",
+   "note": "readable --text output for boot/recall in a terminal; JSON stays default for pipes and agents",
+   "scope": "product",
+   "what": "What callers type or connect to: the `pai` CLI and the MCP server.",
+   "fix_here": [
+    "pai command not found or wrong flag",
+    "MCP server",
+    "exit code",
+    "CLI and MCP differ",
+    "lệnh pai lỗi",
+    "kết nối MCP lỗi"
+   ],
+   "files": [
+    "packages/onecore/cli.py",
+    "packages/onecore/mcp_server.py"
+   ],
+   "tests": [
+    "packages/onecore/tests/test_spec_29.py",
+    "packages/onecore/tests/test_contract.py",
+    "packages/onecore/tests/test_cli_text.py"
+   ]
+  },
+  "harness": {
+   "version": "1.0.0",
+   "note": "baseline of the module registry",
+   "scope": "product",
+   "what": "Prompt builders and answer gates around a model (SEED, fact, pull modes).",
+   "fix_here": [
+    "prompt too long",
+    "SEED context",
+    "fact mode",
+    "model invents an open task",
+    "no source gate",
+    "tốn token",
+    "bot bịa",
+    "ngữ cảnh quá dài"
+   ],
+   "files": [
+    "packages/onecore/harness/"
+   ],
+   "tests": [
+    "packages/onecore/tests/test_claim_gate.py",
+    "packages/onecore/tests/test_compact_context.py",
+    "packages/onecore/tests/test_fact_mode.py",
+    "packages/onecore/tests/test_muse_wrap.py",
+    "packages/onecore/tests/test_no_source_gate.py",
+    "packages/onecore/tests/test_open_items.py",
+    "packages/onecore/tests/test_open_work_gate.py",
+    "packages/onecore/tests/test_seed_context.py",
+    "packages/onecore/tests/test_wrap_gather.py",
+    "packages/onecore/tests/test_latest_claims.py"
+   ]
+  },
+  "skills": {
+   "version": "1.0.0",
+   "note": "baseline of the module registry",
+   "scope": "product",
+   "what": "Skill catalog search (`pai skills find`).",
+   "fix_here": [
+    "skill not found",
+    "catalog out of date",
+    "tìm skill không ra"
+   ],
+   "files": [
+    "packages/onecore/skills.py",
+    "packages/onecore/skills/"
+   ],
+   "tests": [
+    "packages/onecore/tests/test_skills.py"
+   ]
+  },
+  "capsule-format": {
+   "version": "1.0.0",
+   "note": "baseline of the module registry",
+   "scope": "product",
+   "what": "The capsule contract: init, validate, export, import, retention proposal.",
+   "fix_here": [
+    "export leaks a private item",
+    "import fails",
+    "capsule schema",
+    "pai init",
+    "xuất dữ liệu",
+    "nhập dữ liệu lỗi"
+   ],
+   "files": [
+    "packages/capsule/capsule.py",
+    "packages/capsule/capsule.schema.v1.json",
+    "packages/capsule/SPEC.md",
+    "packages/capsule/spine_schema.sql",
+    "packages/capsule/retention_plan.py"
+   ],
+   "tests": [
+    "packages/capsule/tests/test_capsule.py",
+    "packages/capsule/tests/test_init_retention.py",
+    "packages/capsule/tests/test_isolation.py",
+    "packages/capsule/tests/test_product_scope.py"
+   ]
+  },
+  "capsule-trust": {
+   "version": "1.0.0",
+   "note": "baseline of the module registry",
+   "scope": "product",
+   "what": "Who said it: trust tiers, the write gate, `pai pending`.",
+   "fix_here": [
+    "AI note recalled before approval",
+    "pai pending",
+    "trust tier wrong",
+    "ghi chú AI chưa duyệt",
+    "chờ duyệt"
+   ],
+   "files": [
+    "packages/capsule/trust.py"
+   ],
+   "tests": [
+    "packages/capsule/tests/test_trust_rules.py"
+   ]
+  },
+  "capsule-notes": {
+   "version": "1.0.0",
+   "note": "baseline of the module registry",
+   "scope": "product",
+   "what": "Everyday commands: add, replace, chats import, doctor, nightly.",
+   "fix_here": [
+    "pai add",
+    "pai replace",
+    "pai doctor",
+    "nightly job",
+    "chats import",
+    "thêm ghi chú lỗi",
+    "nhập chat cũ từ ChatGPT",
+    "doctor báo lỗi"
+   ],
+   "files": [
+    "packages/capsule/userops.py"
+   ],
+   "tests": [
+    "packages/capsule/tests/test_userops.py"
+   ]
+  },
+  "capsule-rules": {
+   "version": "1.0.0",
+   "note": "baseline of the module registry",
+   "scope": "product",
+   "what": "Repeated wish to candidate to signed rule to retired (`pai rule`).",
+   "fix_here": [
+    "rule not proposed",
+    "rule signed",
+    "pai rule",
+    "luật không hiện",
+    "ký luật"
+   ],
+   "files": [
+    "packages/capsule/rules.py"
+   ],
+   "tests": [
+    "packages/capsule/tests/test_trust_rules.py"
+   ]
+  },
+  "capsule-learn": {
+   "version": "1.0.0",
+   "note": "baseline of the module registry",
+   "scope": "product",
+   "what": "Feedback, correction signals, lessons, opt-in capture.",
+   "fix_here": [
+    "pai feedback",
+    "pai lesson",
+    "correction not noticed",
+    "capture hook",
+    "góp ý",
+    "bài học",
+    "tự học"
+   ],
+   "files": [
+    "packages/capsule/learn.py",
+    "packages/capsule/capture.py"
+   ],
+   "tests": [
+    "packages/capsule/tests/test_learn_update.py",
+    "packages/capsule/tests/test_trust_rules.py"
+   ]
+  },
+  "capsule-upkeep": {
+   "version": "1.0.0",
+   "note": "baseline of the module registry",
+   "scope": "product",
+   "what": "Lint (proposes only) and verified purge (`pai forget --purge`).",
+   "fix_here": [
+    "pai lint",
+    "duplicate notes",
+    "purge did not remove",
+    "ghi chú trùng",
+    "xóa hẳn"
+   ],
+   "files": [
+    "packages/capsule/lint.py",
+    "packages/capsule/purge.py"
+   ],
+   "tests": [
+    "packages/capsule/tests/test_trust_rules.py"
+   ]
+  },
+  "capsule-lite": {
+   "version": "1.0.0",
+   "note": "baseline of the module registry",
+   "scope": "product",
+   "what": "PAI Lite: START.md and PAI_CONTEXT.md for a chat-app Project.",
+   "fix_here": [
+    "PAI Lite export",
+    "START.md",
+    "PAI_CONTEXT.md",
+    "bản lite"
+   ],
+   "files": [
+    "packages/capsule/lite.py"
+   ],
+   "tests": [
+    "packages/capsule/tests/test_lite.py"
+   ]
+  },
+  "capsule-update": {
+   "version": "1.0.0",
+   "note": "baseline of the module registry",
+   "scope": "product",
+   "what": "Update an installed PAI from a release zip, with rollback.",
+   "fix_here": [
+    "update refused",
+    "signature",
+    "rollback",
+    "pai update",
+    "nâng cấp lỗi",
+    "quay lại bản cũ"
+   ],
+   "files": [
+    "packages/capsule/update.py"
+   ],
+   "tests": [
+    "packages/capsule/tests/test_learn_update.py"
+   ]
+  },
+  "installer": {
+   "version": "1.1.0",
+   "note": "product version 0.2.0 (public beta release); English Lite export in README.en",
+   "scope": "product",
+   "what": "Builds the Windows zip; install and uninstall scripts; tester READMEs.",
+   "fix_here": [
+    "install.ps1",
+    "zip missing a file",
+    "release version",
+    "cài đặt lỗi",
+    "gỡ cài đặt",
+    "đóng gói"
+   ],
+   "files": [
+    "packages/installer/"
+   ],
+   "tests": [
+    "packages/capsule/tests/test_userops.py",
+    "packages/capsule/tests/test_learn_update.py"
+   ]
+  },
+  "cabinet": {
+   "version": "1.0.0",
+   "note": "baseline of the module registry",
+   "scope": "product",
+   "what": "The rights model and the cabinet registry: read door and registrar.",
+   "fix_here": [
+    "privacy level wrong",
+    "claimreg pin",
+    "registry chain broken",
+    "registrar",
+    "tủ hồ sơ",
+    "mức riêng tư sai"
+   ],
+   "files": [
+    "packages/cabinet/README.md",
+    "packages/cabinet/READ_API.md",
+    "packages/cabinet/VERSION",
+    "packages/cabinet/deps.json",
+    "packages/cabinet/read_api.py",
+    "packages/cabinet/registrar.py"
+   ],
+   "tests": [
+    "packages/cabinet/tests/"
+   ]
+  }
+ }
+}
