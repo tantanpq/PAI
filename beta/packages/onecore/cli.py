@@ -20,6 +20,8 @@
   python -m packages.onecore.cli feedback|lesson|learn|rule|capture|lint ...
         (learning and upkeep: packages/capsule/learn.py, rules.py,
         capture.py, lint.py)
+  python -m packages.onecore.cli link ...
+        (another agent works on this computer: packages/link/link.py)
 
 One config: --config, else $PAI_ONECORE_CONFIG, else $PAI_HOME/config.json
 (PAI_HOME defaults to ~/.pai) when that file exists — what `init` writes.
@@ -149,6 +151,10 @@ def main(argv=None):
         import learn
         return learn.main(argv[0], argv[1:], cfg_arg or default_config(),
                           pai_home())
+    if argv[:1] == ["link"]:
+        sys.path.insert(0, os.path.join(os.path.dirname(_HERE), "link"))
+        import link
+        return link.main(argv[1:], default_config(), pai_home())
     if argv[:1] == ["update"]:
         _capsule()
         import update

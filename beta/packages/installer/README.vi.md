@@ -1,8 +1,11 @@
 # PAI — trí nhớ riêng cho trợ lý AI của bạn
 
-PAI giữ những điều bạn muốn trợ lý AI nhớ: các sự thật, quyết định và việc đang làm. Mọi thứ nằm **trên máy của bạn**. PAI không có máy chủ, không cần tài khoản, không gửi dữ liệu đi đâu. Chỉ những tệp bạn tự tải lên ChatGPT hay Claude mới rời khỏi máy.
+PAI giữ những điều bạn muốn trợ lý AI nhớ: các sự thật, quyết định và việc đang làm. Mọi thứ nằm **trên máy của bạn**. PAI không có máy chủ trên mạng, không cần tài khoản, không tự gửi dữ liệu đi đâu. Chỉ những tệp bạn tự tải lên ChatGPT hay Claude mới rời khỏi máy, cùng những gì bạn cho AI agent đọc nếu bạn bật `pai link` (mục 5, mặc định tắt).
 
 ## 1. Cài đặt (khoảng 5 phút, không cần quyền admin)
+**Cách nhanh:** giải nén `PAI-x.y.z.zip`, mở thư mục `PAI`, bấm đúp **Install PAI**. Nếu máy chưa có Python, nó hỏi rồi cài giúp, sau đó tự thiết lập và kiểm tra. Nếu Windows cảnh báo, chọn **More info** rồi **Run anyway**, chỉ khi bạn nhận tệp từ người mình tin.
+
+**Cách tự làm:**
 1. Cài Python 3.10 trở lên từ https://www.python.org/downloads/. Khi cài, nhớ tick **"Add python.exe to PATH"**.
 2. Tải tệp `PAI-x.y.z.zip` mới nhất ở trang [Releases](https://github.com/tantanpq/PAI/releases), rồi giải nén, ví dụ ra màn hình Desktop.
 3. Mở thư mục `PAI` vừa giải nén. Bấm chuột phải vào chỗ trống, chọn **Open in Terminal** (hoặc mở PowerShell trong thư mục đó), rồi gõ:
@@ -64,17 +67,49 @@ Làm như sau:
 
 Mỗi khi bạn ghi thêm điều mới, chạy lại lệnh export (hoặc để tác vụ mỗi đêm làm, tệp nằm ở `%USERPROFILE%\.pai\lite\latest`). Sau đó thay `PAI_CONTEXT.md` cũ trong Project bằng bản mới. Đừng để hai bản cùng lúc.
 
+## 5. Cho AI agent làm việc trên máy này (tuỳ chọn, thử nghiệm)
+Phần này còn mới, chưa thử trên nhiều máy. Hãy bắt đầu ở mức 1 hoặc 3, và báo cho chúng tôi biết chỗ nào hỏng.
+
+Dành cho agent chạy ở máy khác, có MCP hay không đều được. Khi bạn chưa làm bước này thì không có gì được mở:
+```
+pai link
+```
+Lệnh này hỏi vài câu rồi đưa bạn một đoạn chữ ngắn. Dán đoạn đó vào khung chat của agent. Agent chạy hai dòng trên máy của nó là nối xong.
+
+| Mức | Agent làm được gì |
+|---|---|
+| 1 look (xem) | liệt kê, tìm và đọc tệp trong thư mục bạn chọn |
+| 2 work (làm) | mức 1, thêm ghi tệp trong đó (PAI giữ lại bản cũ) |
+| 3 ask (hỏi) | mức 2, thêm chạy lệnh, chụp màn hình và dùng pai-cp. **Lần nào cũng chờ bạn đồng ý** trong cửa sổ hiện trên màn hình |
+| 4 full (toàn quyền) | làm tất cả, không hỏi. Tự hết sau 8 giờ |
+
+```
+pai link                      ai đang nối, ở mức nào
+pai link level mybot look      đổi mức, có tác dụng ngay
+pai link revoke mybot          ngắt agent đó, việc đang chạy cũng dừng
+pai link off                  ngắt tất cả. Bật lại: pai link on
+pai link log                  agent đã xin gì, đã làm gì
+```
+**Agent tới máy bạn bằng đường nào:** qua mạng Tailscale riêng của bạn (dễ nhất), qua kết nối SSH do máy bạn gọi sang máy của agent, hoặc qua SSH của máy bạn với một key chỉ dùng được cho việc này. Bản thân PAI không bao giờ mở cổng ra mạng.
+
+**Nên biết**
+- Ở mức 3, khi bạn đồng ý một lệnh thì lệnh đó chạy bằng quyền của bạn và chạm được mọi thứ bạn chạm được. Hãy đọc trước. Mức 4 cũng vậy với mọi lệnh: chỉ dùng cho agent bạn thật sự tin.
+- Ở mức 2, agent sửa được cả script trong thư mục đó. Đừng chọn thư mục có chương trình bạn hay chạy mà không xem lại.
+- Tệp thường chứa mật khẩu hay key (`.env`, `id_rsa`...) luôn đóng khi dưới mức 4. Agent chỉ đọc trí nhớ PAI khi bạn cho phép: `pai link memory mybot on`.
+- Sau khi khởi động lại máy, gõ `pai link on`, hoặc cho chạy cùng Windows: `pai link autostart on`. Sau `pai update`, gõ `pai link on` một lần.
+- Bạn có pai-cp? `pai link cp THƯ_MỤC` để agent ở mức 3 và 4 dùng được.
+
 ## Góp ý và cập nhật
 - Thấy PAI trả lời sai hoặc thiếu: `pai feedback "điều bạn muốn nói"`. Có thể thêm `--kind good|bug|idea`. Góp ý chỉ lưu trên máy bạn.
 - Khi bạn sửa một điều PAI đã nhớ bằng `pai replace`, PAI tự ghi lại là một lần sửa để rút kinh nghiệm.
 - Muốn gửi góp ý cho người đưa bạn PAI: `pai feedback export gop-y.json --all` (hoặc `--ids F-0001,F-0002`). File này chỉ chứa góp ý bạn chọn và kết quả OK/FAIL của doctor, không có nội dung bạn đã ghi. Gửi hay không là do bạn.
 - Có bản mới: `pai update check PAI-x.y.z.zip`, rồi `pai update apply PAI-x.y.z.zip`. Nếu bản mới làm `pai doctor` báo lỗi mới, PAI tự quay về bản cũ. Muốn tự quay lại: `pai update rollback`. Dữ liệu của bạn không bị đụng tới.
 
-## 5. Gỡ cài đặt
+## 6. Gỡ cài đặt
 ```
 powershell -ExecutionPolicy Bypass -File $env:LOCALAPPDATA\PAI\uninstall.ps1
 ```
-Lệnh này gỡ chương trình, tác vụ mỗi đêm và mục PATH. **Dữ liệu của bạn** trong `%USERPROFILE%\.pai` vẫn được giữ. Muốn xoá hẳn thì bạn tự xoá thư mục đó.
+Lệnh này ngắt mọi agent, gỡ chương trình, tác vụ mỗi đêm và mục PATH. **Dữ liệu của bạn** trong `%USERPROFILE%\.pai` vẫn được giữ. Muốn xoá hẳn thì bạn tự xoá thư mục đó.
 
 ## Khi có lỗi
 Chạy `pai doctor` rồi gửi những dòng báo `[FAIL]` cho người đã đưa bạn PAI. Những dòng này không chứa nội dung bạn đã ghi.

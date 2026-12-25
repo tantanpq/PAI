@@ -241,7 +241,7 @@ def doctor(config, app_root=None):
         out.append(("OK", "time zones", "available"))
     except Exception:  # noqa: BLE001
         out.append(("WARN", "time zones",
-                    "missing: python -m pip install tzdata"))
+                    f'missing: "{sys.executable}" -m pip install tzdata'))
     if not config or not os.path.isfile(config):
         out.append(("FAIL", "config", f"none (run: pai init) {config or ''}"))
         return out

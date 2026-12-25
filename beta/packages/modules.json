@@ -2,8 +2,8 @@
  "schema": "pai-modules/v1",
  "rule": "One owner per file. Find the module with `python mod.py where`, change only that module, bump its version, run `python mod.py test --changed` and `python mod.py check --base origin/main`.",
  "product": {
-  "version": "0.2.1",
-  "note": "public beta: readable terminal output, English boot headings"
+  "version": "0.3.0",
+  "note": "pai link: agents on other machines, double-click install"
  },
  "modules": {
   "core-base": {
@@ -221,8 +221,8 @@
    ]
   },
   "doors": {
-   "version": "1.1.1",
-   "note": "terminal view prints boot headings in English",
+   "version": "1.2.0",
+   "note": "pai link: dispatch to the link module",
    "scope": "product",
    "what": "What callers type or connect to: the `pai` CLI and the MCP server.",
    "fix_here": [
@@ -241,6 +241,30 @@
     "packages/onecore/tests/test_spec_29.py",
     "packages/onecore/tests/test_contract.py",
     "packages/onecore/tests/test_cli_text.py"
+   ]
+  },
+  "link": {
+   "version": "1.0.1",
+   "note": "the invite opens in Notepad; a waiting Tailscale shows its link; a failed start leaves link off",
+   "scope": "product",
+   "what": "`pai link`: levels, pairing, revoke, the local server, the ssh key and outgoing ssh, and the one-file client for a bot's VM.",
+   "fix_here": [
+    "pai link",
+    "pai_remote.py",
+    "remote agent cannot connect",
+    "invite expired",
+    "level look work ask full",
+    "revoke",
+    "ssh door",
+    "kết nối ssh",
+    "mức quyền agent",
+    "ghép nối"
+   ],
+   "files": [
+    "packages/link/"
+   ],
+   "tests": [
+    "packages/link/tests/test_link.py"
    ]
   },
   "harness": {
@@ -339,8 +363,8 @@
    ]
   },
   "capsule-notes": {
-   "version": "1.0.0",
-   "note": "baseline of the module registry",
+   "version": "1.0.1",
+   "note": "doctor names the Python that PAI uses in its tzdata hint",
    "scope": "product",
    "what": "Everyday commands: add, replace, chats import, doctor, nightly.",
    "fix_here": [
@@ -461,8 +485,8 @@
    ]
   },
   "installer": {
-   "version": "1.1.0",
-   "note": "product version 0.2.0 (public beta release); English Lite export in README.en",
+   "version": "1.2.1",
+   "note": "install guide: Releases link, pai link marked experimental",
    "scope": "product",
    "what": "Builds the Windows zip; install and uninstall scripts; tester READMEs.",
    "fix_here": [
