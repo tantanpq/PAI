@@ -221,8 +221,8 @@
    ]
   },
   "doors": {
-   "version": "1.1.0",
-   "note": "readable --text output for boot/recall in a terminal; JSON stays default for pipes and agents",
+   "version": "1.1.1",
+   "note": "terminal view prints boot headings in English",
    "scope": "product",
    "what": "What callers type or connect to: the `pai` CLI and the MCP server.",
    "fix_here": [
