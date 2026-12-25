@@ -4,7 +4,7 @@
   python packages/installer/build.py OUT.zip [--claimreg PATH]
 
 The zip holds only product code (PRODUCT_SCOPE.md): onecore (no tests,
-hooks or HOME tools), capsule, cabinet; the claim fold module copied
+hooks or HOME tools), capsule, cabinet, link; the claim fold module copied
 into app/vendor/ after its sha256 is checked against the pin in
 cabinet/deps.json (the repo itself still keeps one canonical source; the
 copy exists only inside the zip, and the engine re-checks the pin every
@@ -38,8 +38,9 @@ PRODUCT = {
     "capsule": {"skip_dirs": {"tests", "__pycache__"}, "skip_files": set()},
     "cabinet": {"skip_dirs": {"tests", "__pycache__"},
                 "skip_files": {"README.md", "READ_API.md"}},
+    "link": {"skip_dirs": {"tests", "__pycache__"}, "skip_files": set()},
 }
-TOP = ["install.ps1", "uninstall.ps1", "README.vi.md", "README.en.md"]
+TOP = ["Install PAI.cmd", "install.ps1", "uninstall.ps1", "README.vi.md", "README.en.md"]
 
 
 def product_files():

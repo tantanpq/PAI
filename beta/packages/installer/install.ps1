@@ -12,6 +12,10 @@
   Your data lives in %USERPROFILE%\.pai (or $env:PAI_HOME) and is never
   touched by install or uninstall.
 
+  -Guided is what "Install PAI.cmd" uses: it offers to install Python when
+  it is missing, then runs `pai init` and `pai doctor` and asks whether you
+  want to connect an AI agent. That connection is off unless you say yes.
+
 .EXAMPLE
   powershell -ExecutionPolicy Bypass -File install.ps1
   powershell -ExecutionPolicy Bypass -File install.ps1 -NightlyTask
@@ -23,6 +27,7 @@ param(
   [switch]$NoPip,
   [switch]$NightlyTask,
   [switch]$TaskDryRun,
+  [switch]$Guided,
   [string]$NightlyTime = "02:30"
 )
 $ErrorActionPreference = "Stop"
@@ -39,7 +44,16 @@ function Find-Python {
   throw "Python 3.10 or newer was not found. Install it from python.org (tick 'Add to PATH'), then run this again."
 }
 
-$py = Find-Python
+try { $py = Find-Python } catch {
+  if (-not $Guided -or -not (Get-Command winget -ErrorAction SilentlyContinue)) { throw }
+  Write-Host "PAI needs Python, which is not on this computer."
+  Write-Host "PAI can cai Python, may nay chua co."
+  if ((Read-Host "Install it now, for you only? / Cai ngay? [Y/n]") -match "^[nk]") { throw }
+  & winget install --id Python.Python.3.13 --exact --scope user --source winget
+  # this window still has the old PATH
+  $env:Path = [Environment]::GetEnvironmentVariable("Path", "Machine") + ";" + [Environment]::GetEnvironmentVariable("Path", "User")
+  $py = Find-Python
+}
 Write-Host "Python: $py"
 
 $app = Join-Path $InstallRoot "app"
@@ -105,5 +119,21 @@ if ($NightlyTask) {
 Write-Host ""
 Write-Host "PAI $((Get-Content (Join-Path $src 'VERSION')).Trim()) installed in $InstallRoot"
 $paiHome = if ($env:PAI_HOME) { $env:PAI_HOME } else { Join-Path $env:USERPROFILE ".pai" }
-Write-Host "Next:  pai init      (creates your empty PAI in $paiHome)"
-Write-Host "       pai doctor    (checks everything)"
+$link = Join-Path $paiHome "link\link.json"
+if ((Test-Path $link) -and (Get-Content $link -Raw | ConvertFrom-Json).enabled) {
+  & $cmd link on     # the connection moves to the new version
+}
+if (-not $Guided) {
+  Write-Host "Next:  pai init      (creates your empty PAI in $paiHome)"
+  Write-Host "       pai doctor    (checks everything)"
+  Write-Host "       pai link      (optional: let an AI agent work on this computer)"
+  return
+}
+if (-not (Test-Path (Join-Path $paiHome "config.json"))) { & $cmd init }
+& $cmd doctor
+Write-Host ""
+Write-Host "Optional: let an AI agent on another machine work on this computer."
+Write-Host "Tuy chon: cho AI agent o may khac lam viec tren may nay."
+if ((Read-Host "Set it up now? / Lam ngay? [y/N]") -match "^[yc]") { & $cmd link setup }
+Write-Host ""
+Write-Host "Done. Open a NEW terminal to use 'pai'. / Xong. Mo terminal MOI de dung 'pai'."

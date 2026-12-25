@@ -3,7 +3,8 @@
   Remove the PAI program for the current user. Your data is kept.
 
 .DESCRIPTION
-  Removes the PAI-Nightly task (if any), the <root>\bin entry from your
+  Switches `pai link` off and removes what it set up, then removes the
+  PAI-Nightly task (if any), the <root>\bin entry from your
   user PATH, and the program folder <root> (default %LOCALAPPDATA%\PAI).
   Your data in %USERPROFILE%\.pai (or $env:PAI_HOME) is NOT touched;
   delete that folder yourself if you want it gone.
@@ -18,6 +19,11 @@ $bin = Join-Path $InstallRoot "bin"
 if (Get-ScheduledTask -TaskName "PAI-Nightly" -ErrorAction SilentlyContinue) {
   Unregister-ScheduledTask -TaskName "PAI-Nightly" -Confirm:$false
   Write-Host "Removed task PAI-Nightly."
+}
+$pai = Join-Path $bin "pai.cmd"
+if ((Test-Path $pai) -and (Test-Path (Join-Path $InstallRoot "app\packages\link"))) {
+  # stop remote agents and take away autostart, Tailscale port and ssh keys
+  & $pai link clean
 }
 if (-not $KeepPath) {
   $userPath = [Environment]::GetEnvironmentVariable("Path", "User")

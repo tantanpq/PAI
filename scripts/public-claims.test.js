@@ -56,7 +56,8 @@ test('tracked text excludes personal paths, private hosts, addresses and contact
   ];
   const candidates = [...new Set([...tracked, '.gitattributes', 'scripts/public-claims.test.js'])];
   for (const file of candidates) {
-    const text = read(file);
+    // the published range all Tailscale networks share, not an address
+    const text = read(file).replaceAll('"100.64.0.0/10"', '');
     assert.ok(!patterns.some(pattern => pattern.test(text)), `${file}: personal or private location`);
     const emails = text.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g) || [];
     assert.ok(emails.every(email => email.toLowerCase().includes('noreply')), `${file}: contact email`);
