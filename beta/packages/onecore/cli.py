@@ -22,6 +22,7 @@
         capture.py, lint.py)
   python -m packages.onecore.cli link ...
         (another agent works on this computer: packages/link/link.py)
+  python -m packages.onecore.cli version   (also --version)
 
 One config: --config, else $PAI_ONECORE_CONFIG, else $PAI_HOME/config.json
 (PAI_HOME defaults to ~/.pai) when that file exists — what `init` writes.
@@ -68,6 +69,25 @@ def default_config():
         return os.environ[ENV_CONFIG]
     p = os.path.join(pai_home(), "config.json")
     return p if os.path.isfile(p) else None
+
+
+def version():
+    """What this copy is: VERSION in an installed PAI, the module registry
+    in a checkout."""
+    packages = os.path.dirname(_HERE)
+    app = os.path.dirname(packages)
+    for d in (app, os.path.dirname(app)):
+        p = os.path.join(d, "VERSION")
+        if os.path.isfile(p) and os.path.isfile(
+                os.path.join(d, "MANIFEST.json")):
+            with open(p, encoding="utf-8") as f:
+                return f.read().strip()
+    try:
+        with open(os.path.join(packages, "modules.json"),
+                  encoding="utf-8") as f:
+            return json.load(f)["product"]["version"]
+    except (OSError, ValueError, KeyError):
+        return "unknown"
 
 
 def _capsule():
@@ -119,6 +139,9 @@ def build_input(args):
 
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
+    if argv in (["version"], ["--version"]):
+        print("PAI " + version())
+        return 0
     if argv[:1] == ["skills"]:
         try:
             import skills
@@ -248,8 +271,15 @@ def render_text(cmd, env):
             day = (h.get("valid_from") or "")[:10]
             lines.append(f"[{_id(h.get('ref'))}] {day}  {h.get('text', '')}"
                          .rstrip())
+        held = data.get("unapproved") or 0
         if not hits:
-            lines.append("No match.")
+            lines.append("No match among approved notes." if held
+                         else "No match.")
+        if held:    # the count only: the text waits for the person
+            lines.append(
+                f"{held} matching note{'s' if held > 1 else ''} from an AI "
+                f"wait{'' if held > 1 else 's'} for your approval "
+                "(see: pai pending notes)")
         total = data.get("total")
         if isinstance(total, int) and total > len(hits):
             lines.append(f"({total - len(hits)} more: add --max-hits)")

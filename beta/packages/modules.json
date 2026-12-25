@@ -2,8 +2,8 @@
  "schema": "pai-modules/v1",
  "rule": "One owner per file. Find the module with `python mod.py where`, change only that module, bump its version, run `python mod.py test --changed` and `python mod.py check --base origin/main`.",
  "product": {
-  "version": "0.3.0",
-  "note": "pai link: agents on other machines, double-click install"
+  "version": "0.3.1",
+  "note": "pai version; recall says when notes wait for approval"
  },
  "modules": {
   "core-base": {
@@ -221,8 +221,8 @@
    ]
   },
   "doors": {
-   "version": "1.2.0",
-   "note": "pai link: dispatch to the link module",
+   "version": "1.3.0",
+   "note": "pai version; recall says when notes wait for approval",
    "scope": "product",
    "what": "What callers type or connect to: the `pai` CLI and the MCP server.",
    "fix_here": [
