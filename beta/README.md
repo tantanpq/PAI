@@ -25,9 +25,9 @@ python pai.py doctor
 ```
 In a terminal the answers are short lines (`[C-0001] 2026-12-24  Water the plants on Wednesday.`); add `--json` for the full record.
 
-If an AI agent runs these commands for you (no terminal attached), what it adds waits for you: a plain note gets a `C-` id marked `"trust": "model"` and `pai recall` leaves it out (it reports `unapproved: 1`); a `--decision` gets a waiting `Q-` id instead. Approve either one yourself in a terminal: `python pai.py pending notes`, then `python pai.py pending approve C-0001` (or `Q-0001`).
+If an AI agent runs these commands for you (no terminal attached), what it adds waits for you: a plain note gets a `C-` id marked `"trust": "model"` and `pai recall` leaves it out (it says that one matching note waits; `unapproved: 1` with `--json`); a `--decision` gets a waiting `Q-` id instead. Approve either one yourself in a terminal: `python pai.py pending notes`, then `python pai.py pending approve C-0001` (or `Q-0001`).
 
-Windows installer (no admin): download `PAI-0.3.0.zip` from [Releases](https://github.com/tantanpq/PAI/releases), then see [packages/installer/README.en.md](packages/installer/README.en.md) · Tiếng Việt: [README.vi.md](packages/installer/README.vi.md).
+Windows installer (no admin): download `PAI-0.3.1.zip` from [Releases](https://github.com/tantanpq/PAI/releases), then see [packages/installer/README.en.md](packages/installer/README.en.md) · Tiếng Việt: [README.vi.md](packages/installer/README.vi.md).
 
 ## Before you switch `pai link` on
 - A command you say yes to runs with all of your rights on the computer. Read it first. At level 4 (`full`) nothing asks you.
