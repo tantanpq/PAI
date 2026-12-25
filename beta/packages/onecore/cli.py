@@ -34,6 +34,7 @@ Exit code: 0 for any served status, 2 for ERROR, 3 for NO_ACCESS.
 """
 import argparse
 import json
+import re
 import os
 import sys
 
@@ -251,6 +252,16 @@ def render_text(cmd, env):
     elif cmd == "boot" or "card" in data:
         card = data.get("card") or ""
         head, sep, health = card.partition("Sức khoẻ nguồn:\n")
+        # the terminal view speaks English around the card; the engine's
+        # own headings stay as they are in --json (byte parity with MCP)
+        head = re.sub(r"(?m)^Quy tắc anh/chị đã duyệt:$",
+                      "Rules you approved:", head)
+        head = re.sub(r"(?m)^Quyết định đã chốt \(14 ngày, mới nhất trước\):$",
+                      "Decisions (last 14 days, newest first):", head)
+        head = re.sub(r"(?m)^Việc mở \((\d+)\):$", r"Open work (\1):", head)
+        head = re.sub(r"(?m)^(\d+) nguồn STALE/PARTIAL, gọi verify$",
+                      r"\1 sources STALE/PARTIAL (run: pai verify --system)",
+                      head)
         lines.append(head.rstrip())
         # store names are internal; a person only needs to hear about a
         # source that is set up and not OK (one never set up is not news)
