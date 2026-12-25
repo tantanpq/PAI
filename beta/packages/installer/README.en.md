@@ -4,7 +4,7 @@ PAI keeps what you want your AI assistant to remember: facts, decisions and open
 
 ## 1. Install (about 5 minutes, no admin rights)
 1. Install Python 3.10 or newer from https://www.python.org/downloads/. During setup, tick **"Add python.exe to PATH"**.
-2. Unzip `PAI-x.y.z.zip`, for example onto your Desktop.
+2. Download the newest `PAI-x.y.z.zip` from [Releases](https://github.com/tantanpq/PAI/releases) and unzip it, for example onto your Desktop.
 3. Open the unzipped `PAI` folder, right-click an empty spot, choose **Open in Terminal**, and type:
    ```
    powershell -ExecutionPolicy Bypass -File install.ps1

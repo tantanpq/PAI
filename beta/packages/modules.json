@@ -2,8 +2,8 @@
  "schema": "pai-modules/v1",
  "rule": "One owner per file. Find the module with `python mod.py where`, change only that module, bump its version, run `python mod.py test --changed` and `python mod.py check --base origin/main`.",
  "product": {
-  "version": "0.1.0",
-  "note": "first tester build"
+  "version": "0.2.1",
+  "note": "public beta: readable terminal output, English boot headings"
  },
  "modules": {
   "core-base": {

@@ -4,7 +4,7 @@ PAI giữ những điều bạn muốn trợ lý AI nhớ: các sự thật, quy
 
 ## 1. Cài đặt (khoảng 5 phút, không cần quyền admin)
 1. Cài Python 3.10 trở lên từ https://www.python.org/downloads/. Khi cài, nhớ tick **"Add python.exe to PATH"**.
-2. Giải nén tệp `PAI-x.y.z.zip`, ví dụ ra màn hình Desktop.
+2. Tải tệp `PAI-x.y.z.zip` mới nhất ở trang [Releases](https://github.com/tantanpq/PAI/releases), rồi giải nén, ví dụ ra màn hình Desktop.
 3. Mở thư mục `PAI` vừa giải nén. Bấm chuột phải vào chỗ trống, chọn **Open in Terminal** (hoặc mở PowerShell trong thư mục đó), rồi gõ:
    ```
    powershell -ExecutionPolicy Bypass -File install.ps1
