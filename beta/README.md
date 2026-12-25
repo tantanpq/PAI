@@ -25,7 +25,7 @@ python pai.py doctor
 In a terminal the answers are short lines (`[C-0001] 2026-12-24  Water the plants on Wednesday.`); add `--json` for the full record.
 
 If an AI agent runs these commands for you (no terminal attached), `pai add` answers with a waiting `Q-` id and `pai recall` will not find it until you approve it: `python pai.py pending notes`, then `python pai.py pending approve Q-0001`.
-Windows installer (no admin): download `PAI-0.2.0.zip` from [Releases](https://github.com/tantanpq/PAI/releases), then see [packages/installer/README.en.md](packages/installer/README.en.md) · Tiếng Việt: [README.vi.md](packages/installer/README.vi.md).
+Windows installer (no admin): download `PAI-0.2.1.zip` from [Releases](https://github.com/tantanpq/PAI/releases), then see [packages/installer/README.en.md](packages/installer/README.en.md) · Tiếng Việt: [README.vi.md](packages/installer/README.vi.md).
 
 ## Help make it better
 This is a beta. We want to hear what breaks and what you wish it did.
