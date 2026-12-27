@@ -2,16 +2,16 @@
 
 **Public beta.** PAI gives an AI agent your memory, hands on your computer and a way of working for whole jobs. Your memory is kept on your own computer.
 
-## New in 0.8.0 (Windows)
+## New in 0.8.2 (Windows)
 - **TOM, a chat page of your own.** Say what you need; Claude does it on your computer through your own API key, and you see what it is doing, a Stop button and what the month cost.
 - **Whole jobs.** Receipts into an Excel table with totals, a messy folder into clear names and an index, a pile of mail into a list with dates and drafted answers, worksheets, a claim, a listing, a video. PAI checks the result before it says done: no file passed over, the totals added up again, copies compared with their originals.
 - **It knows the last work.** In a new chat you can say "go on with the table, without the taxi".
 - **One switch for its hands:** off, look, ask, auto. Even at auto, money, signing and deleting still ask.
 - **`pai connect`** gives Claude Code, Codex, Grok Build or Antigravity the same memory.
 
-One trial of our own, with made-up receipts on one Windows 10 PC: eight receipts to a correct Excel table in 81 seconds (about $0.40 of API use, by PAI's estimate), then "without the taxi" in a new chat in 36 seconds (about $0.12). Look at what it made before you send, post or pay.
+One trial of our own, with made-up receipts on one Windows 10 PC: a folder of nine files became a correct Excel table in 53 seconds, for about $0.31 of API use by PAI's estimate. Seven receipts were added up; one with a covered amount and one double were left out, with the reason. In an earlier run, "go on with the table, without the taxi" in a new chat took 42 seconds and about $0.12. Look at what it made before you send, post or pay.
 
-**Get it:** download `PAI-0.8.0.zip` from [Releases](https://github.com/tantanpq/PAI/releases), unzip it and double-click **Install PAI**. No admin rights. For TOM you need an [Anthropic API key](https://platform.claude.com/); each job costs money there. The memory works without one. [Full guide](packages/installer/README.en.md) · [Tóm tắt tiếng Việt](packages/installer/README.vi.md)
+**Get it:** download `PAI-0.8.2.zip` from [Releases](https://github.com/tantanpq/PAI/releases), unzip it and double-click **Install PAI**. No admin rights. For TOM you need an [Anthropic API key](https://platform.claude.com/); each job costs money there. The memory works without one. [Full guide](packages/installer/README.en.md) · [Tóm tắt tiếng Việt](packages/installer/README.vi.md)
 
 **Coming from 0.3.1?** Unzip the new version and run **Install PAI** again. Your notes stay.
 
@@ -48,7 +48,7 @@ If an AI agent runs these commands for you (no terminal attached), what it adds 
 - A command you say yes to runs with all of your rights on the computer. Read it first. At level 4 (`full`) nothing asks you.
 - It uses your own Tailscale network or ssh; PAI itself listens only on this computer (127.0.0.1).
 - It is new. The tests cover Linux and Windows; a real agent has used it over Tailscale on one Windows 10 PC. Double-clicking **Install PAI** and installing on a PC without Python have not been tried by a person yet.
-- From 0.8.0 the package brings PAI's hands (pai-cp). An agent at level 3 or 4 can use them, as far as `pai hands` allows.
+- From 0.8.2 the package brings PAI's hands (pai-cp). An agent at level 3 or 4 can use them, as far as `pai hands` allows.
 - Found a security problem in it? Do not write the details in a public issue; see [SECURITY.md](../SECURITY.md).
 
 ## Help make it better
@@ -64,6 +64,6 @@ CABINET_CLAIMREG_PATH="$PWD/vendor/claimreg.py" python -I -m unittest discover -
 python packages/link/tests/test_link.py
 ```
 
-The source in this folder is MIT licensed (see [LICENSE](LICENSE)). The 0.8.0 package is free to install and use; the parts that are new in it are not open source yet, and the pai-cp part (`app/cp/core`) is under the PolyForm Shield License 1.0.0, with its text in the package. Node.js and Playwright come under their own licenses, also in the package.
+The source in this folder is MIT licensed (see [LICENSE](LICENSE)). The 0.8.2 package is free to install and use; the parts that are new in it are not open source yet, and the pai-cp part (`app/cp/core`) is under the PolyForm Shield License 1.0.0, with its text in the package. Node.js and Playwright come under their own licenses, also in the package.
 
 The rest of the repository follows [LICENSE.md](../LICENSE.md).

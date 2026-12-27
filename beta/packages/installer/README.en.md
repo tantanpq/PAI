@@ -189,7 +189,7 @@ pai claude           a chat window, also in the Start menu as "PAI Claude"
 pai claude spent     what it cost this month
 pai claude limit 100 5     at most $100 a month, and $5 for one message
 ```
-No Claude app is needed. The first time, PAI downloads Anthropic's Agent SDK (about 160 MB) and asks for your key: create one in the Claude Console, copy it, paste it into the window and press Enter. The key is encrypted for your Windows account and only goes to Anthropic.
+No Claude app is needed. The first time, PAI downloads Anthropic's Agent SDK (about 160 MB, and two small tools for Excel files) and asks for your key: create one in the Claude Console, copy it, paste it into the window and press Enter. The key is encrypted for your Windows account and only goes to Anthropic.
 
 Claude gets your notes (section 5), jobs (section 7) and hands (section 8), and follows the same switch. At 3 it works without asking, and still asks before a command that deletes or a change to a file outside its own folder. Its folder is `%USERPROFILE%\.pai\claude\work`. To let it do the jobs of section 7: `pai job agent claude-api`.
 
@@ -206,6 +206,9 @@ What it cost is an estimate made on this computer. The bill is in the Claude Con
 powershell -ExecutionPolicy Bypass -File $env:LOCALAPPDATA\PAI\uninstall.ps1
 ```
 This disconnects every agent and removes the program, TOM (its chats stay), the nightly task and the PATH entry. If the install said it used another folder, take `uninstall.ps1` from there. **Your data** in `%USERPROFILE%\.pai` (or `PAI-Data`, if the install said so) is kept. Delete that folder yourself if you want it gone.
+
+## License
+Free to install and use. The memory part is open source under the MIT License at https://github.com/tantanpq/PAI/tree/main/beta; the other parts of PAI are not open source yet. PAI's hands (`app/cp/core`) are under the PolyForm Shield License 1.0.0, see `app/cp/LICENSE`. Node.js and Playwright come under their own licenses, beside them in `app/cp`.
 
 ## If something is wrong
 Run `pai doctor` and send the `[FAIL]` lines to whoever gave you PAI. Those lines never include anything you wrote into PAI.
