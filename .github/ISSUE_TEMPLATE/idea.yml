@@ -3,7 +3,7 @@ description: Something you want PAI to do for you
 labels: [idea]
 body:
   - type: textarea
-    attributes: {label: What do you want to get done?}
+    attributes: {label: "What do you want to get done?"}
     validations: {required: true}
   - type: textarea
-    attributes: {label: How do you do it today?}
+    attributes: {label: "How do you do it today?"}

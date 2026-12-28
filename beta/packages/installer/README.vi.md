@@ -3,8 +3,9 @@
 > **Bản 0.20.1 (12/2026).** Phần mềm dùng tiếng Anh; bạn vẫn giao việc bằng tiếng Việt được.
 >
 > 1. **Tải và cài:** tải `PAI-0.20.1.zip` ở trang [Releases](https://github.com/tantanpq/PAI/releases), giải nén, bấm đúp **Install PAI**. Đang dùng bản cũ thì cũng làm y vậy; ghi chú và cuộc chat cũ vẫn còn.
-> 2. **Trả lời hai câu:** AI nào sẽ làm việc (Codex theo gói ChatGPT, Grok theo gói Grok, hoặc Claude bằng API key của bạn), và PAI được làm tới đâu. Codex và Grok không tốn tiền cho từng việc; Claude thì có.
-> 3. **Giao việc trong TOM:** trang chat tự mở, có sẵn vài việc mẫu để bấm. Lần sau bấm biểu tượng TOM trên màn hình. Xem lại kết quả trước khi gửi, đăng hay trả tiền.
+>    Nếu Windows chặn, chỉ đi tiếp khi tệp zip lấy từ trang Releases ở trên. "Windows protected your PC": chọn **More info**, rồi **Run anyway**. "Smart App Control blocked" (một số máy Windows 11) thì không có nút đó: xóa thư mục vừa giải nén, bấm chuột phải vào tệp zip, chọn **Properties**, đánh dấu **Unblock**, bấm **OK** rồi giải nén lại. Đừng tắt Smart App Control. PAI chưa được thử trên máy như vậy.
+> 2. **Trả lời hai câu:** AI nào sẽ làm việc (Codex theo gói ChatGPT, Grok theo gói Grok, hoặc Claude bằng API key của bạn), và PAI được làm tới đâu. Codex cần ChatGPT Plus trở lên; Grok cần tài khoản Grok. Hai AI này không tốn tiền cho từng việc; Claude thì có, và gói Claude Pro hay Max không dùng được ở đây.
+> 3. **Giao việc trong TOM:** trang chat tự mở, có sẵn vài việc mẫu để bấm. Thử trước: để vài hóa đơn trong thư mục Downloads rồi bấm việc đầu tiên. Lần sau bấm biểu tượng TOM trên màn hình. Xem lại kết quả trước khi gửi, đăng hay trả tiền.
 >
 > Hướng dẫn đầy đủ: [bản tiếng Anh](README.en.md). Phần dưới viết từ bản 0.3.1 và chỉ nói về phần trí nhớ.
 

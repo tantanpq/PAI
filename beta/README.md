@@ -15,7 +15,19 @@
 
 Our own trials, from nothing on one Windows 10 PC that had Python and signed-in Codex and Grok, with four made-up files: PAI was installed in about half a minute, and about a minute after the first message (Codex 62 seconds, Grok 63) there was an Excel table with the right total. The shopping list among the receipts was left out, with the reason, and PAI had to ask nothing. Moving from 0.8.2 was tried too: cut off half way, back to 0.8.2, forth again, and uninstalled. Look at what it made before you send, post or pay.
 
+**What you need:** a Windows 10 or 11 PC, and one AI account to do the thinking. One is enough:
+- **ChatGPT Plus or higher.** PAI works through Codex, and OpenAI lists that program for Plus and up. On Free or Go it may not work.
+- **A Grok account.** PAI works through Grok Build; xAI decides how much each plan gets.
+- **A Claude API key.** This one costs money for each task. A Claude Pro or Max plan does not work here.
+
 **Get it:** download `PAI-0.20.1.zip` from [Releases](https://github.com/tantanpq/PAI/releases), extract it and double-click **Install PAI**. No admin rights. [Full guide](packages/installer/README.en.md) · [Tóm tắt tiếng Việt](packages/installer/README.vi.md)
+
+**Your first job.** Put a few receipts, photos or PDFs, in your Downloads folder and tap the first example in TOM. Nothing at hand? The example about the late invoice needs no files.
+
+### If Windows stops the file
+PAI is a small beta and not signed yet, so Windows does not know it. Go on only when the zip came from the [Releases](https://github.com/tantanpq/PAI/releases) page.
+- *"Windows protected your PC"*: choose **More info**, then **Run anyway**. *"The publisher could not be verified"*: choose **Run**.
+- *"Smart App Control blocked ..."* (some Windows 11 PCs) has no such button. Delete the extracted folder, right-click the zip, choose **Properties**, tick **Unblock**, press **OK**, and extract it again. Leave Smart App Control on. We have not tried PAI on such a PC yet: if it is still stopped, please [tell us](https://github.com/tantanpq/PAI/issues/new?template=bug.yml).
 
 **Coming from an older version?** Do the same. Your notes, chats, key and settings stay, and `pai update rollback` brings the old version back.
 
