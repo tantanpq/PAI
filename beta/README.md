@@ -13,7 +13,7 @@
 - **It says when it does not know.** When its book only has something similar, about another person, date or number, PAI is told so before it answers.
 - **Song reels and lessons.** `pai job reel` makes a short video in which each sung line gets its own frame, on your computer and for free. What went wrong in one job is noted and shown when the next one of that kind begins.
 
-Our own trials, from nothing on one Windows 10 PC that had Python and signed-in Codex and Grok, with four made-up files: PAI was installed in about 23 seconds, and 44 seconds (Codex) or 63 seconds (Grok) after the first message there was an Excel table with the right total. The shopping list among the receipts was left out, with the reason, and PAI had to ask nothing. Moving from 0.8.2 was tried too: cut off half way, back to 0.8.2, forth again, and uninstalled. Look at what it made before you send, post or pay.
+Our own trials, from nothing on one Windows 10 PC that had Python and signed-in Codex and Grok, with four made-up files: PAI was installed in about half a minute, and about a minute after the first message (Codex 62 seconds, Grok 63) there was an Excel table with the right total. The shopping list among the receipts was left out, with the reason, and PAI had to ask nothing. Moving from 0.8.2 was tried too: cut off half way, back to 0.8.2, forth again, and uninstalled. Look at what it made before you send, post or pay.
 
 **Get it:** download `PAI-0.20.1.zip` from [Releases](https://github.com/tantanpq/PAI/releases), extract it and double-click **Install PAI**. No admin rights. [Full guide](packages/installer/README.en.md) · [Tóm tắt tiếng Việt](packages/installer/README.vi.md)
 
