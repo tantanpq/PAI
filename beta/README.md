@@ -2,20 +2,26 @@
 
 **Public beta.** PAI gives an AI agent your memory, hands on your computer and a way of working for whole jobs. Your memory is kept on your own computer.
 
-## New in 0.8.2 (Windows)
-- **TOM, a chat page of your own.** Say what you need; Claude does it on your computer through your own API key, and you see what it is doing, a Stop button and what the month cost.
-- **Whole jobs.** Receipts into an Excel table with totals, a messy folder into clear names and an index, a pile of mail into a list with dates and drafted answers, worksheets, a claim, a listing, a video. PAI checks the result before it says done: no file passed over, the totals added up again, copies compared with their originals.
-- **It knows the last work.** In a new chat you can say "go on with the table, without the taxi".
-- **One switch for its hands:** off, look, ask, auto. Even at auto, money, signing and deleting still ask.
-- **`pai connect`** gives Claude Code, Codex, Grok Build or Antigravity the same memory.
+## New in 0.20.1 (Windows)
+- **Use the plan you already pay for.** PAI can think with Codex on your ChatGPT plan or Grok on your Grok plan: no key and no cost per task, only the plan's own limits. Claude with your own API key still works. When one is used up in the middle of the work, another one you have used before goes on.
+- **Ready in minutes.** The install asks two things, who does the thinking and how far PAI may act, and opens TOM, the chat page, with example jobs to tap. It gets Codex or Grok for you, after your yes, and opens their sign-in.
+- **A talk has no length limit.** Every message, step and result stays word for word in a book on your computer. PAI looks things up there instead of shortening a long talk to a summary.
+- **Jobs with proof.** Thirteen kinds of work, from receipts and mail to posting on several channels and answering comments. PAI checks the result before it says done, and never repeats a step that already went out.
+- **Your memory moves with you.** `pai backup` puts everything PAI knows into one file, with a password if you want; `pai restore` opens it on the next computer. Keys and sign-ins stay behind.
+- **One board for all your agents.** With `pai live on`, Claude Code, Codex and Grok follow the same wishes and hear who is working on which file.
+- **Plain words when something goes wrong.** No internet, a used-up plan, an expired sign-in, a file that is open in Excel: PAI says what happened and the one thing to do. Then say `go on`, and the work continues where it stopped.
+- **It says when it does not know.** When its book only has something similar, about another person, date or number, PAI is told so before it answers.
+- **Song reels and lessons.** `pai job reel` makes a short video in which each sung line gets its own frame, on your computer and for free. What went wrong in one job is noted and shown when the next one of that kind begins.
 
-One trial of our own, with made-up receipts on one Windows 10 PC: a folder of nine files became a correct Excel table in 53 seconds, for about $0.31 of API use by PAI's estimate. Seven receipts were added up; one with a covered amount and one double were left out, with the reason. In an earlier run, "go on with the table, without the taxi" in a new chat took 42 seconds and about $0.12. Look at what it made before you send, post or pay.
+Our own trials, from nothing on one Windows 10 PC that had Python and signed-in Codex and Grok, with four made-up files: PAI was installed in about 23 seconds, and 44 seconds (Codex) or 63 seconds (Grok) after the first message there was an Excel table with the right total. The shopping list among the receipts was left out, with the reason, and PAI had to ask nothing. Moving from 0.8.2 was tried too: cut off half way, back to 0.8.2, forth again, and uninstalled. Look at what it made before you send, post or pay.
 
-**Get it:** download `PAI-0.8.2.zip` from [Releases](https://github.com/tantanpq/PAI/releases), unzip it and double-click **Install PAI**. No admin rights. For TOM you need an [Anthropic API key](https://platform.claude.com/); each job costs money there. The memory works without one. [Full guide](packages/installer/README.en.md) · [Tóm tắt tiếng Việt](packages/installer/README.vi.md)
+**Get it:** download `PAI-0.20.1.zip` from [Releases](https://github.com/tantanpq/PAI/releases), extract it and double-click **Install PAI**. No admin rights. [Full guide](packages/installer/README.en.md) · [Tóm tắt tiếng Việt](packages/installer/README.vi.md)
 
-**Coming from 0.3.1?** Unzip the new version and run **Install PAI** again. Your notes stay.
+**Coming from an older version?** Do the same. Your notes, chats, key and settings stay, and `pai update rollback` brings the old version back.
 
-**Not tried yet:** Windows 11, a PC without Python, installing without help. Tell us what breaks.
+**Good to know:** a backup holds what PAI knew at that moment. If a job was still running, look at what already went out after the backup before you let PAI go on with it on the next computer.
+
+**Not tried yet:** Windows 11, and a person who has never seen PAI installing it alone. Tell us what breaks.
 
 ## The memory
 What it does today:
@@ -29,7 +35,7 @@ What it does today:
 
 PAI can also notice a wish you repeat and suggest it as a rule. Treat that as a hint only: in our test it caught 22 of 60 labelled cases.
 
-The memory does not use the network unless you switch `pai link` on. Connected agents and `pai claude` send what they read to the company that runs them; PAI's hands open the web pages a job needs. Your data lives in `~/.pai` (or `$PAI_HOME`).
+The memory does not use the network unless you switch `pai link` on. Connected agents and the AI that thinks for PAI send what they read to the company that runs them; PAI's hands open the web pages a job needs. Your data lives in `~/.pai` (or `$PAI_HOME`).
 
 ## Try the memory (2 minutes, any system with Python 3.10+)
 The source in this folder is the memory as of 0.3.1.
@@ -47,7 +53,7 @@ If an AI agent runs these commands for you (no terminal attached), what it adds 
 ## Before you switch `pai link` on
 - A command you say yes to runs with all of your rights on the computer. Read it first. At level 4 (`full`) nothing asks you.
 - It uses your own Tailscale network or ssh; PAI itself listens only on this computer (127.0.0.1).
-- It is new. The tests cover Linux and Windows; a real agent has used it over Tailscale on one Windows 10 PC. Double-clicking **Install PAI** and installing on a PC without Python have not been tried by a person yet.
+- It is new. The tests cover Linux and Windows; a real agent has used it over Tailscale on one Windows 10 PC.
 - From 0.8.2 the package brings PAI's hands (pai-cp). An agent at level 3 or 4 can use them, as far as `pai hands` allows.
 - Found a security problem in it? Do not write the details in a public issue; see [SECURITY.md](../SECURITY.md).
 
@@ -64,6 +70,6 @@ CABINET_CLAIMREG_PATH="$PWD/vendor/claimreg.py" python -I -m unittest discover -
 python packages/link/tests/test_link.py
 ```
 
-The source in this folder is MIT licensed (see [LICENSE](LICENSE)). The 0.8.2 package is free to install and use; the parts that are new in it are not open source yet, and the pai-cp part (`app/cp/core`) is under the PolyForm Shield License 1.0.0, with its text in the package. Node.js and Playwright come under their own licenses, also in the package.
+The source in this folder is MIT licensed (see [LICENSE](LICENSE)). The 0.20.1 package is free to install and use; the parts that are new in it are not open source yet, and the pai-cp part (`app/cp/core`) is under the PolyForm Shield License 1.0.0, with its text in the package. Node.js and Playwright come under their own licenses, also in the package.
 
 The rest of the repository follows [LICENSE.md](../LICENSE.md).
