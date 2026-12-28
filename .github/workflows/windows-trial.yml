@@ -1,0 +1,28 @@
+name: windows-trial
+# Installs the published beta on a throwaway Windows 11 machine, first as it is,
+# then under the rules that Smart App Control uses. Nothing is published.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['.github/workflows/windows-trial.yml', '.github/scripts/windows-trial.ps1']
+permissions:
+  contents: read
+jobs:
+  trial:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-11-arm, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - name: As it is
+        shell: pwsh
+        run: ./.github/scripts/windows-trial.ps1 plain
+      - name: With the rules of Smart App Control
+        if: always()
+        shell: pwsh
+        run: ./.github/scripts/windows-trial.ps1 strict
