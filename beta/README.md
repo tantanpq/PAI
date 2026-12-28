@@ -20,20 +20,27 @@ Our own trials, from nothing on one Windows 10 PC that had Python and signed-in 
 - **A Grok account.** PAI works through Grok Build; xAI decides how much each plan gets.
 - **A Claude API key.** This one costs money for each task. A Claude Pro or Max plan does not work here.
 
-**Get it:** download `PAI-0.20.1.zip` from [Releases](https://github.com/tantanpq/PAI/releases), extract it and double-click **Install PAI**. No admin rights. [Full guide](packages/installer/README.en.md) · [Tóm tắt tiếng Việt](packages/installer/README.vi.md)
+**Get it, the short way:** open the Start menu, type `PowerShell`, press Enter, paste this line and press Enter. Windows then has no downloaded file to stop.
+```
+irm https://raw.githubusercontent.com/tantanpq/PAI/main/get.ps1 | iex
+```
+[What this line does](../get.ps1)
+
+**Or by hand:** download `PAI-0.20.1.zip` from [Releases](https://github.com/tantanpq/PAI/releases), extract it and double-click **Install PAI**. No admin rights. [Full guide](packages/installer/README.en.md) · [Tóm tắt tiếng Việt](packages/installer/README.vi.md)
 
 **Your first job.** Put a few receipts, photos or PDFs, in your Downloads folder and tap the first example in TOM. Nothing at hand? The example about the late invoice needs no files.
 
 ### If Windows stops the file
 PAI is a small beta and not signed yet, so Windows does not know it. Go on only when the zip came from the [Releases](https://github.com/tantanpq/PAI/releases) page.
 - *"Windows protected your PC"*: choose **More info**, then **Run anyway**. *"The publisher could not be verified"*: choose **Run**.
-- *"Smart App Control blocked ..."* (some Windows 11 PCs) has no such button. Delete the extracted folder, right-click the zip, choose **Properties**, tick **Unblock**, press **OK**, and extract it again. Leave Smart App Control on. We have not tried PAI on such a PC yet: if it is still stopped, please [tell us](https://github.com/tantanpq/PAI/issues/new?template=bug.yml).
+- *"Smart App Control blocked ..."* (some Windows 11 PCs) has no such button. Delete the extracted folder, right-click the zip, choose **Properties**, tick **Unblock**, press **OK**, and extract it again. Leave Smart App Control on. Or use the one-line install. With Claude as the brain, this protection may also stop a part of Claude's kit; Codex works. We tried this on test machines with Windows' own sample of these rules, not on a PC with Smart App Control itself: if something is still stopped, please [tell us](https://github.com/tantanpq/PAI/issues/new?template=bug.yml).
+- *Windows on ARM* (Snapdragon PCs): choose Codex. Claude's kit is not made for it yet. If the install says TOM was not installed, run it once more.
 
 **Coming from an older version?** Do the same. Your notes, chats, key and settings stay, and `pai update rollback` brings the old version back.
 
 **Good to know:** a backup holds what PAI knew at that moment. If a job was still running, look at what already went out after the backup before you let PAI go on with it on the next computer.
 
-**Not tried yet:** Windows 11, and a person who has never seen PAI installing it alone. Tell us what breaks.
+**Not tried yet:** a Windows 11 PC in daily use (on GitHub's Windows 11 test machine the install works; we could not open TOM's page there), and a person who has never seen PAI installing it alone. Tell us what breaks.
 
 ## The memory
 What it does today:

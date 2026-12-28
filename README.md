@@ -7,7 +7,13 @@
 - **A Grok account.** PAI works through Grok Build; xAI decides how much each plan gets.
 - **A Claude API key.** This one costs money for each task. A Claude Pro or Max plan does not work here.
 
-**Three steps:**
+**The short way:** open the Start menu, type `PowerShell`, press Enter, paste this line and press Enter. Windows then has no downloaded file to stop.
+```
+irm https://raw.githubusercontent.com/tantanpq/PAI/main/get.ps1 | iex
+```
+It takes the newest zip from our Releases page, checks that it arrived unchanged and starts the install ([read it first](get.ps1)). Then go on with the two questions in step 2.
+
+**Or by hand, three steps:**
 1. Download `PAI-0.20.1.zip` from [Releases](https://github.com/tantanpq/PAI/releases). Right-click it, choose **Extract all**, and open the `PAI` folder.
 2. Double-click **Install PAI** and answer two questions: who does the thinking, and how far PAI may act.
 3. TOM, the chat page, opens in your browser. Say what you need, or tap an example.

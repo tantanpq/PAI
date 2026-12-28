@@ -14,6 +14,12 @@ A chatbot answers. PAI gives the AI agent you already use what it takes to do th
 - **A Grok account.** PAI works through Grok Build; xAI decides how much each plan gets.
 - **A Claude API key.** This one costs money for each task. A Claude Pro or Max plan does not work here.
 
+**The short way:** open the Start menu, type `PowerShell`, press Enter, paste this line and press Enter. Windows then has no downloaded file to stop.
+```
+irm https://raw.githubusercontent.com/tantanpq/PAI/main/get.ps1 | iex
+```
+It does steps 1 and 2 below: it takes the newest zip from our Releases page, checks that it arrived unchanged and starts the install. No admin rights. You can [read it first](../../../get.ps1). By hand it goes like this:
+
 1. **Download** the newest `PAI-x.y.z.zip` from [Releases](https://github.com/tantanpq/PAI/releases), right-click it, choose **Extract all**, and open the `PAI` folder.
 2. **Double-click `Install PAI`.** If Windows warns about the file, see below. If Python is missing, PAI offers to install it. Then it asks two things:
    - **Who does the thinking?** Codex on your ChatGPT plan or Grok on your Grok plan (no cost per task), or Claude with your own API key (each task costs money). PAI looks which one is here, and after your yes it gets the one you choose and opens the sign-in page.
@@ -22,7 +28,8 @@ A chatbot answers. PAI gives the AI agent you already use what it takes to do th
 
 **If Windows stops the file.** PAI is a small beta and not signed yet, so Windows does not know it. Go on only when the zip came from the [Releases](https://github.com/tantanpq/PAI/releases) page.
 - *"Windows protected your PC"*: choose **More info**, then **Run anyway**. *"The publisher could not be verified"*: choose **Run**.
-- *"Smart App Control blocked ..."* (some Windows 11 PCs) has no such button. Delete the extracted folder, right-click the zip, choose **Properties**, tick **Unblock**, press **OK**, and extract it again. Leave Smart App Control on. We have not tried PAI on such a PC yet: if it is still stopped, please [tell us](https://github.com/tantanpq/PAI/issues/new?template=bug.yml).
+- *"Smart App Control blocked ..."* (some Windows 11 PCs) has no such button. Delete the extracted folder, right-click the zip, choose **Properties**, tick **Unblock**, press **OK**, and extract it again. Leave Smart App Control on. Or use the one-line install. With Claude as the brain, this protection may also stop a part of Claude's kit; Codex works. We tried this on test machines with Windows' own sample of these rules, not on a PC with Smart App Control itself: if something is still stopped, please [tell us](https://github.com/tantanpq/PAI/issues/new?template=bug.yml).
+- *Windows on ARM* (Snapdragon PCs): choose Codex. Claude's kit is not made for it yet. If the install says TOM was not installed, run it once more.
 
 **Your first job.** Put a few receipts, photos or PDFs, in your Downloads folder and tap the first example in TOM. Nothing at hand? The example about the late invoice needs no files.
 
