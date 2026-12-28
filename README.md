@@ -1,4 +1,22 @@
-> **NEW: PAI public beta 0.20.1 (2026-12).** Tell it what you need and it finishes the job on your Windows PC: receipts into Excel, a messy folder in order, a pile of mail into a list with drafted answers. It thinks with your ChatGPT or Grok plan, or with your Claude key. Your memory stays on your computer. [Download](https://github.com/tantanpq/PAI/releases) · [What it does](beta/README.md) · [Tell us what breaks](https://github.com/tantanpq/pai/issues/new/choose)
+# Try PAI on your Windows PC
+
+**Tell it what you need and it finishes the job:** receipts into an Excel table, a messy folder in order, a pile of mail into a list with drafted answers. Your memory stays on your computer. Public beta 0.20.1, free, no admin rights.
+
+**What you need:** a Windows 10 or 11 PC, and one AI account to do the thinking. One is enough:
+- **ChatGPT Plus or higher.** PAI works through Codex, and OpenAI lists that program for Plus and up. On Free or Go it may not work.
+- **A Grok account.** PAI works through Grok Build; xAI decides how much each plan gets.
+- **A Claude API key.** This one costs money for each task. A Claude Pro or Max plan does not work here.
+
+**Three steps:**
+1. Download `PAI-0.20.1.zip` from [Releases](https://github.com/tantanpq/PAI/releases). Right-click it, choose **Extract all**, and open the `PAI` folder.
+2. Double-click **Install PAI** and answer two questions: who does the thinking, and how far PAI may act.
+3. TOM, the chat page, opens in your browser. Say what you need, or tap an example.
+
+[Windows warns about the file?](beta/README.md#if-windows-stops-the-file) · [What it does](beta/README.md) · [Full guide](beta/packages/installer/README.en.md) · [Tiếng Việt](beta/packages/installer/README.vi.md) · [Tell us what breaks](https://github.com/tantanpq/pai/issues/new/choose)
+
+The rest of this page is about the source packages in this repository, for people who build software.
+
+---
 
 > **STATUS - 2026-10-30: This repository is the maintained public face of PAI's Open Foundation, refreshed on 2026-10-30.**
 > This repository publishes four bounded executable source packages. Public capability claims are limited to the code, tests and synthetic benchmarks included here. Private runtime descriptions and related-site links are not audited results from this repository.
@@ -60,7 +78,7 @@ PAI is exploring a different path: **user-owned continuity + evidence-backed wor
 | **Available now** | Context Economy | source-excerpt budgets, compact health views, tool-result envelopes, capability projections and repository-map selection | **0.1.0 SOURCE PACKAGE** |
 | **Available now** | W_Flow Core | provider-neutral replayable work-loop and state semantics | **0.1.0 PUBLIC_FOUNDATION** |
 | **Available now** | SimLab Core | deterministic synthetic verification and minimized counterexamples | **0.1.0 PUBLIC PILOT / PILOT_ONLY** (bounded synthetic public extract) |
-| **Building toward** | PAI Personal | user-owned continuity and productive assistance across long-running work | **not publicly released as a supported product** |
+| **Public beta** | PAI Personal | user-owned continuity and productive assistance across long-running work | **[beta 0.20.1 for Windows](beta/README.md)**, not yet a supported product |
 | **Building toward** | Zline Assurance | evidence-backed verification for AI-assisted engineering and operations (the public assurance line) | **direction only; no service readiness or internal-case result established here** |
 | **Longer horizon** | PAI Work / Group, domain intelligence, business capabilities, richer local execution | extend continuity and useful capability into shared and specialized work | **future / dependency-gated** |
 

@@ -9,11 +9,22 @@ A chatbot answers. PAI gives the AI agent you already use what it takes to do th
 - **You keep the say.** Money, your name and your taste always wait for you, and "done" needs proof that PAI looked at.
 
 ## Start here: three steps, no admin rights
+**What you need:** a Windows 10 or 11 PC, and one AI account to do the thinking. One is enough:
+- **ChatGPT Plus or higher.** PAI works through Codex, and OpenAI lists that program for Plus and up. On Free or Go it may not work.
+- **A Grok account.** PAI works through Grok Build; xAI decides how much each plan gets.
+- **A Claude API key.** This one costs money for each task. A Claude Pro or Max plan does not work here.
+
 1. **Download** the newest `PAI-x.y.z.zip` from [Releases](https://github.com/tantanpq/PAI/releases), right-click it, choose **Extract all**, and open the `PAI` folder.
-2. **Double-click `Install PAI`.** If Windows warns about the file, choose **More info**, then **Run anyway**, only when you got the zip from the page above or from someone you trust. If Python is missing, PAI offers to install it. Then it asks two things:
+2. **Double-click `Install PAI`.** If Windows warns about the file, see below. If Python is missing, PAI offers to install it. Then it asks two things:
    - **Who does the thinking?** Codex on your ChatGPT plan or Grok on your Grok plan (no cost per task), or Claude with your own API key (each task costs money). PAI looks which one is here, and after your yes it gets the one you choose and opens the sign-in page.
    - **How far may PAI act?** Press Enter for `ask`: PAI works, and asks before anything is sent, paid or deleted.
 3. **TOM opens in your browser.** Say what you need done, or tap one of the examples. Next time: the TOM icon on your Desktop.
+
+**If Windows stops the file.** PAI is a small beta and not signed yet, so Windows does not know it. Go on only when the zip came from the [Releases](https://github.com/tantanpq/PAI/releases) page.
+- *"Windows protected your PC"*: choose **More info**, then **Run anyway**. *"The publisher could not be verified"*: choose **Run**.
+- *"Smart App Control blocked ..."* (some Windows 11 PCs) has no such button. Delete the extracted folder, right-click the zip, choose **Properties**, tick **Unblock**, press **OK**, and extract it again. Leave Smart App Control on. We have not tried PAI on such a PC yet: if it is still stopped, please [tell us](https://github.com/tantanpq/PAI/issues/new?template=bug.yml).
+
+**Your first job.** Put a few receipts, photos or PDFs, in your Downloads folder and tap the first example in TOM. Nothing at hand? The example about the late invoice needs no files.
 
 If something is not right, `pai doctor` says what, and `pai help` lists all commands. Both work in any new terminal window.
 
@@ -233,4 +244,4 @@ This disconnects every agent (also the ones from `pai connect` and `pai live on`
 Free to install and use. The memory part is open source under the MIT License at https://github.com/tantanpq/PAI/tree/main/beta; the other parts of PAI are not open source yet. PAI's hands (`app/cp/core`) are under the PolyForm Shield License 1.0.0, see `app/cp/LICENSE`. Node.js and Playwright come under their own licenses, beside them in `app/cp`.
 
 ## If something is wrong
-Run `pai doctor` and send the `[FAIL]` lines to whoever gave you PAI. Those lines never include anything you wrote into PAI.
+Run `pai doctor` and send the `[FAIL]` lines to whoever gave you PAI. Leave out folder names if they show your name.
