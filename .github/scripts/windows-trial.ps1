@@ -75,6 +75,13 @@ foreach ($n in "Launch", "check") {
 }
 Run "TOM changed" { & $ps51 -NoProfile -ExecutionPolicy Bypass -File "$app\setup.ps1" -Pai (Join-Path $env:LOCALAPPDATA "PAI") -NoIcon }
 Tom "TOM changed, from a PowerShell 7 window" $env:PSModulePath
+# one line, no file through the browser, in folders of its own
+$env:USERPROFILE = Join-Path $work "Mai O'Neil"; $env:LOCALAPPDATA = Join-Path $env:USERPROFILE "AppData\Local"
+New-Item -ItemType Directory -Force $env:LOCALAPPDATA | Out-Null
+$line = "irm https://raw.githubusercontent.com/tantanpq/PAI/$env:GITHUB_SHA/get.ps1 | iex"
+Run "one line" { cmd /c "`"$ps51`" -NoProfile -Command `"$line`" < nul" }
+Run "it works" { cmd /c "`"$env:LOCALAPPDATA\PAI\bin\pai.cmd`" --version"; cmd /c "`"$env:LOCALAPPDATA\PAI\bin\pai.cmd`" doctor"; Get-ChildItem ([IO.Path]::GetTempPath()) -Filter pai-get-* }
+$env:PAI_TAG = "none"; Run "a release that is not there" { cmd /c "`"$ps51`" -NoProfile -Command `"$line`" < nul" }; $env:PAI_TAG = $null
 Run "Claude's kit" {
   $v = Join-Path $work "sdk"; python -m venv $v
   & "$v\Scripts\python.exe" -m pip install --quiet --disable-pip-version-check --only-binary=:all: claude-agent-sdk==0.2.205
