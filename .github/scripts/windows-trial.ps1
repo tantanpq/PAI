@@ -27,11 +27,14 @@ if ($How -eq "strict") {
   # Microsoft's page: this option has to go before the example can be used
   foreach ($r in @($p.SiPolicy.Rules.Rule)) { if ($r.Option -eq "Enabled:Conditional Windows Lockdown Policy") { [void]$p.SiPolicy.Rules.RemoveChild($r) } }
   $p.Save($xml)
-  $id = $p.SiPolicy.PolicyID
-  $cip = Join-Path $work "$id.cip"
+  # its own number belongs to Windows
+  & $ps51 -NoProfile -Command "Set-CIPolicyIdInfo -FilePath '$xml' -ResetPolicyID"
+  [xml]$p = Get-Content $xml
+  $cip = Join-Path $work "$($p.SiPolicy.PolicyID).cip"
   & $ps51 -NoProfile -Command "ConvertFrom-CIPolicy -XmlFilePath '$xml' -BinaryFilePath '$cip'"
   & CiTool.exe --update-policy $cip -json
   Start-Sleep 8
+  (& CiTool.exe --list-policies -json | ConvertFrom-Json).Policies | Where-Object IsEnforced | ForEach-Object { Write-Host "in force: $($_.FriendlyName) $($_.PolicyID)" }
 }
 Run "Windows PowerShell's language" { & $ps51 -NoProfile -Command '$ExecutionContext.SessionState.LanguageMode' }
 $zip = Join-Path $work $name
@@ -51,9 +54,12 @@ Get-ChildItem $un -Recurse -File | Unblock-File
 Run "install" { & $ps51 -NoProfile -ExecutionPolicy Bypass -File "$pai\install.ps1" -NoPath -WithTom }
 $cmd = Join-Path $env:LOCALAPPDATA "PAI\bin\pai.cmd"
 Run "doctor" { cmd /c "`"$cmd`" doctor" }
-Run "note" { cmd /c "`"$cmd`" init"; cmd /c "`"$cmd`" add Trip `"Da Lat in March`""; cmd /c "`"$cmd`" recall Trip --text" }
+Run "note" { cmd /c "`"$cmd`" init"; cmd /c "`"$cmd`" add Trip `"Da Lat in March`""; cmd /c "`"$cmd`" --text recall Trip --include-unapproved" }
 $launch = Join-Path $env:LOCALAPPDATA "Programs\TOM-PAI\LAUNCH.ps1"
-Run "TOM starts" { & $ps51 -NoProfile -NonInteractive -ExecutionPolicy Bypass -File $launch }
+# TOM does not run as administrator, which this machine's user is
+$log = Join-Path $work "tom.log"; $bat = Join-Path $work "tom.cmd"
+Set-Content $bat "@echo off`r`n`"$ps51`" -NoProfile -NonInteractive -ExecutionPolicy Bypass -File `"$launch`" > `"$log`" 2>&1`r`necho ended %errorlevel% >> `"$log`""
+Run "TOM starts" { runas /trustlevel:0x20000 $bat; foreach ($i in 1..45) { Start-Sleep 2; if ((Test-Path $log) -and (Select-String "^ended" $log -Quiet)) { break } }; Get-Content $log }
 Run "TOM answers" { curl.exe -sS -m 10 http://127.0.0.1:4891/api/ready }
 Say "what Windows stopped"
 foreach ($log in "Microsoft-Windows-CodeIntegrity/Operational", "Microsoft-Windows-AppLocker/MSI and Script") {
