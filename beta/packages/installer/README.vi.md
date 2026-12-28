@@ -1,13 +1,12 @@
 # PAI — trí nhớ riêng cho trợ lý AI của bạn
 
-> **Bản 0.8.2 (12/2026).** Phần mềm nay dùng tiếng Anh; bạn vẫn giao việc bằng tiếng Việt được.
+> **Bản 0.20.1 (12/2026).** Phần mềm dùng tiếng Anh; bạn vẫn giao việc bằng tiếng Việt được.
 >
-> - **Cài:** tải `PAI-0.8.2.zip` ở trang [Releases](https://github.com/tantanpq/PAI/releases), giải nén, bấm đúp **Install PAI**. Đang dùng 0.3.1 thì cũng làm y vậy, ghi chú cũ vẫn còn.
-> - **TOM:** trang chat có biểu tượng trên Desktop. Lần đầu mở **PAI Claude** trong menu Start và dán API key của bạn ở Anthropic. Mỗi việc tốn tiền API; TOM hiện số tiền đã dùng trong tháng.
-> - **Giao việc:** ví dụ "Mình có mấy hóa đơn trong thư mục này, đọc hết rồi làm bảng chi tiêu Excel giúp mình". Xem lại kết quả trước khi gửi, đăng hay trả tiền.
-> - **Cho phép tới đâu:** mở **PAI hands**, chọn 0 đến 3. Ở mức 3 vẫn hỏi trước khi trả tiền, ký tên hay xóa.
+> 1. **Tải và cài:** tải `PAI-0.20.1.zip` ở trang [Releases](https://github.com/tantanpq/PAI/releases), giải nén, bấm đúp **Install PAI**. Đang dùng bản cũ thì cũng làm y vậy; ghi chú và cuộc chat cũ vẫn còn.
+> 2. **Trả lời hai câu:** AI nào sẽ làm việc (Codex theo gói ChatGPT, Grok theo gói Grok, hoặc Claude bằng API key của bạn), và PAI được làm tới đâu. Codex và Grok không tốn tiền cho từng việc; Claude thì có.
+> 3. **Giao việc trong TOM:** trang chat tự mở, có sẵn vài việc mẫu để bấm. Lần sau bấm biểu tượng TOM trên màn hình. Xem lại kết quả trước khi gửi, đăng hay trả tiền.
 >
-> Hướng dẫn đầy đủ: [bản tiếng Anh](README.en.md). Phần dưới viết cho bản 0.3.1 và chỉ nói về phần trí nhớ.
+> Hướng dẫn đầy đủ: [bản tiếng Anh](README.en.md). Phần dưới viết từ bản 0.3.1 và chỉ nói về phần trí nhớ.
 
 PAI giữ những điều bạn muốn trợ lý AI nhớ: các sự thật, quyết định và việc đang làm. Mọi thứ nằm **trên máy của bạn**. PAI không có máy chủ trên mạng, không cần tài khoản, không tự gửi dữ liệu đi đâu. Chỉ những tệp bạn tự tải lên ChatGPT hay Claude mới rời khỏi máy, cùng những gì bạn cho AI agent đọc nếu bạn bật `pai link` (mục 5, mặc định tắt).
 
