@@ -57,10 +57,36 @@ Run "doctor" { cmd /c "`"$cmd`" doctor" }
 Run "note" { cmd /c "`"$cmd`" init"; cmd /c "`"$cmd`" add Trip `"Da Lat in March`""; cmd /c "`"$cmd`" --text recall Trip --include-unapproved" }
 $launch = Join-Path $env:LOCALAPPDATA "Programs\TOM-PAI\LAUNCH.ps1"
 # TOM does not run as administrator, which this machine's user is
-$log = Join-Path $work "tom.log"; $bat = Join-Path $work "tom.cmd"
-Set-Content $bat "@echo off`r`n`"$ps51`" -NoProfile -NonInteractive -ExecutionPolicy Bypass -File `"$launch`" > `"$log`" 2>&1`r`necho ended %errorlevel% >> `"$log`""
-Run "TOM starts" { runas /trustlevel:0x20000 $bat; foreach ($i in 1..45) { Start-Sleep 2; if ((Test-Path $log) -and (Select-String "^ended" $log -Quiet)) { break } }; Get-Content $log }
-Run "TOM answers" { curl.exe -sS -m 10 http://127.0.0.1:4891/api/ready }
+function Tom($what, $modules) {
+  $log = Join-Path $work "tom.log"; $bat = Join-Path $work "tom.cmd"
+  if (Test-Path $log) { Remove-Item $log }
+  Set-Content $bat "@echo off`r`nset `"PSModulePath=$modules`"`r`n`"$ps51`" -NoProfile -NonInteractive -ExecutionPolicy Bypass -File `"$launch`" > `"$log`" 2>&1`r`necho ended %errorlevel% >> `"$log`""
+  Run $what { runas /trustlevel:0x20000 $bat | Out-Null; foreach ($i in 1..60) { Start-Sleep 2; if ((Test-Path $log) -and (Select-String "^ended" $log -Quiet)) { break } }; Get-Content $log }
+  Run "TOM answers" { curl.exe -sS -m 10 http://127.0.0.1:4891/api/ready }
+}
+Tom "TOM from its icon" ([Environment]::GetEnvironmentVariable("PSModulePath", "Machine"))
+# the two changes that are planned, tried here on the published files
+$app = Join-Path $env:LOCALAPPDATA "PAI\app\packages\tom"
+$rt = "$app\host\runtime.cjs"
+[IO.File]::WriteAllText($rt, [IO.File]::ReadAllText($rt).Replace("timeout:20000", "timeout:120000").Replace("timeout:15000", "timeout:120000"))
+foreach ($n in "Launch", "check") {
+  $f = "$app\host\$n.ps1"
+  [IO.File]::WriteAllText($f, [IO.File]::ReadAllText($f).Replace("`$ErrorActionPreference='Stop'", "`$ErrorActionPreference='Stop'`n`$env:PSModulePath=`"`$PSHOME\Modules;`$env:PSModulePath`""))
+}
+Run "TOM changed" { & $ps51 -NoProfile -ExecutionPolicy Bypass -File "$app\setup.ps1" -Pai (Join-Path $env:LOCALAPPDATA "PAI") -NoIcon }
+Tom "TOM changed, from a PowerShell 7 window" $env:PSModulePath
+Run "Claude's kit" {
+  $v = Join-Path $work "sdk"; python -m venv $v
+  & "$v\Scripts\python.exe" -m pip install --quiet --disable-pip-version-check --only-binary=:all: claude-agent-sdk==0.2.205
+  & "$v\Scripts\python.exe" -c "import claude_agent_sdk; print('kit loads')"
+  Get-ChildItem $v -Recurse -Include claude.exe, *.pyd | ForEach-Object { "$((Get-AuthenticodeSignature $_.FullName).Status) $($_.Name)" } | Select-Object -Last 14
+  Get-ChildItem $v -Recurse -Filter claude.exe | ForEach-Object { & $_.FullName --version }
+}
+Run "Codex" {
+  npm install -g --silent --prefix (Join-Path $work "codex") "@openai/codex"
+  Get-ChildItem (Join-Path $work "codex") -Recurse -Filter *.exe | ForEach-Object { "$((Get-AuthenticodeSignature $_.FullName).Status) $($_.Name)" }
+  & (Join-Path $work "codex\codex.cmd") --version
+}
 Say "what Windows stopped"
 foreach ($log in "Microsoft-Windows-CodeIntegrity/Operational", "Microsoft-Windows-AppLocker/MSI and Script") {
   Get-WinEvent -FilterHashtable @{LogName = $log; StartTime = $since } -ErrorAction SilentlyContinue |
