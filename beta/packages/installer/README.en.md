@@ -14,11 +14,11 @@ A chatbot answers. PAI gives the AI agent you already use what it takes to do th
 - **A Grok account.** PAI works through Grok Build; xAI decides how much each plan gets.
 - **A Claude API key.** This one costs money for each task. A Claude Pro or Max plan does not work here.
 
-**The short way:** open the Start menu, type `PowerShell`, press Enter, paste this line and press Enter. Windows then has no downloaded file to stop.
+**The short way:** open the Start menu, type `PowerShell`, press Enter, paste this line and press Enter. It does steps 1 and 2 below, and Windows has no downloaded file to stop:
 ```
 irm https://raw.githubusercontent.com/tantanpq/PAI/main/get.ps1 | iex
 ```
-It does steps 1 and 2 below: it takes the newest zip from our Releases page, checks that it arrived unchanged and starts the install. No admin rights. You can [read it first](../../../get.ps1). By hand it goes like this:
+It takes the zip from our Releases page, checks that it arrived unchanged, and needs no admin rights. You can [read it first](https://github.com/tantanpq/PAI/blob/main/get.ps1). By hand it goes like this:
 
 1. **Download** the newest `PAI-x.y.z.zip` from [Releases](https://github.com/tantanpq/PAI/releases), right-click it, choose **Extract all**, and open the `PAI` folder.
 2. **Double-click `Install PAI`.** If Windows warns about the file, see below. If Python is missing, PAI offers to install it. Then it asks two things:
@@ -28,12 +28,12 @@ It does steps 1 and 2 below: it takes the newest zip from our Releases page, che
 
 **If Windows stops the file.** PAI is a small beta and not signed yet, so Windows does not know it. Go on only when the zip came from the [Releases](https://github.com/tantanpq/PAI/releases) page.
 - *"Windows protected your PC"*: choose **More info**, then **Run anyway**. *"The publisher could not be verified"*: choose **Run**.
-- *"Smart App Control blocked ..."* (some Windows 11 PCs) has no such button. Delete the extracted folder, right-click the zip, choose **Properties**, tick **Unblock**, press **OK**, and extract it again. Leave Smart App Control on. Or use the one-line install. With Claude as the brain, this protection may also stop a part of Claude's kit; Codex works. We tried this on test machines with Windows' own sample of these rules, not on a PC with Smart App Control itself: if something is still stopped, please [tell us](https://github.com/tantanpq/PAI/issues/new?template=bug.yml).
-- *Windows on ARM* (Snapdragon PCs): choose Codex. Claude's kit is not made for it yet. If the install says TOM was not installed, run it once more.
+- *"Smart App Control blocked ..."* (some Windows 11 PCs) has no such button. Delete the extracted folder, right-click the zip, choose **Properties**, tick **Unblock**, press **OK**, and extract it again. Leave Smart App Control on. Or use the one line above. With Claude as the brain, this protection may also stop a part of Claude's kit; Codex works. We tried this on test machines with Windows' own sample of these rules, not on a PC with Smart App Control itself: if something is still stopped, please [tell us](https://github.com/tantanpq/PAI/issues/new?template=bug.yml).
+- *Windows on ARM* (Snapdragon PCs): choose Codex. Claude's kit is not made for it yet.
 
 **Your first job.** Put a few receipts, photos or PDFs, in your Downloads folder and tap the first example in TOM. Nothing at hand? The example about the late invoice needs no files.
 
-If something is not right, `pai doctor` says what, and `pai help` lists all commands. Both work in any new terminal window.
+If something is not right, `pai doctor` says what, `pai report` makes a text you can send us with nothing private in it, and `pai help` lists all commands. Both work in any new terminal window.
 
 The rest of this page is for later. A good second step is `pai start`: it takes your first note and gives Claude Code, Codex or Grok, if you use them yourself, the same memory (section 5). The light package has no TOM and no hands on your apps; there you work with `pai claude`.
 
@@ -167,7 +167,7 @@ It knows thirteen kinds of work: receipts and bills into a table with totals, a 
 - **Proof, not words.** PAI plays the video, opens the public page and compares the printer's page count, also with the print log Windows keeps, if it is on. "Done" means that every step was proven; `pai job status J-0001` shows with what.
 - **Your yes.** Anything public, paid or in your name waits for you in `pai job inbox`. `pai job allow news-video` lets one kind of job publish without asking, and with PAI's hands on `auto` (section 8) all of them do; `pai job disallow news-video` keeps the question for one. Money and your name always wait.
 - **Nobody marks their own work.** A separate agent, which sees only the finished video, worksheets or letter and what it was made from, scores it. `pai job judge-agent codex` picks another one for that. Nobody has listened to the sound until you do.
-- **Better every week, in numbers.** `pai job week` shows for each kind of work how many jobs were right the first time, how often something missed and how long they took.
+- **Better every week, in numbers.** `pai job week` shows for each kind of work how many jobs were right the first time, how often something missed, how long they took and how long PAI itself kept the agent waiting, and whether this week is better than the weeks before or there are too few jobs to tell. `pai job told J-0001 --minutes 3 --worst "asked twice"` adds what PAI cost, `--wrong "old price"` a fault found after the job was done; the next job of that kind reads it.
 - **Never twice.** Before posting, the agent has to say so. If it dies in the middle, the next one must look before it does anything.
 - **Every day on its own:** `pai job agent claude`, then `pai job every news-video --at 05:45 --by 07:00 topic="AI" channels=youtube`, then `pai job auto on`. The computer has to be on and you signed in. The agent may then run commands in your account while nobody watches, and uses your plan with its company.
 - **Your own way of working:** copy a folder from `app/packages/job/packs` to `%USERPROFILE%\.pai\jobs\packs` and change it.
@@ -179,7 +179,7 @@ Video and sound need [ffmpeg](https://ffmpeg.org). PAI brings no accounts and no
 ## Feedback and updates
 - PAI got something wrong or missed it: `pai feedback "what you want to say"`. Add `--kind good|bug|idea` if it fits. Feedback stays on your machine.
 - When you fix something PAI remembered with `pai replace`, PAI records it as a correction to learn from.
-- To send feedback to whoever gave you PAI: `pai feedback export feedback.json --all` (or `--ids F-0001,F-0002`). The file holds only the feedback you chose and doctor's OK/FAIL verdicts, nothing you wrote into PAI. Sending it is your choice.
+- To send feedback to whoever gave you PAI: `pai feedback export feedback.json --all` (or `--ids F-0001,F-0002`). The file holds only the feedback you chose, without keys, paths or your account's name, and doctor's OK/FAIL verdicts; none of your notes. Sending it is your choice.
 - A new version: finish what PAI is doing, extract the new zip and double-click **Install PAI**, as the first time. Your notes, chats, key and choices stay, and it asks nothing you have answered before. If it is cut off, run it again. To go back to the version before: `pai update rollback`, and the same once more to return.
 
 - A new computer, or just to be safe: `pai backup` puts everything PAI knows into one file: notes, talks, jobs, lessons, what you asked for in general. On the other computer, `pai restore FILE.zip`. Keys, sign-ins and switches stay behind. Add `--lock` to put a password on it (AES-256): it then opens only with that password, which PAI does not keep. Without it anyone who has the file can read it. `pai backup daily D:\PAI-backups` does it by itself every day and keeps the newest 7.
@@ -251,4 +251,6 @@ This disconnects every agent (also the ones from `pai connect` and `pai live on`
 Free to install and use. The memory part is open source under the MIT License at https://github.com/tantanpq/PAI/tree/main/beta; the other parts of PAI are not open source yet. PAI's hands (`app/cp/core`) are under the PolyForm Shield License 1.0.0, see `app/cp/LICENSE`. Node.js and Playwright come under their own licenses, beside them in `app/cp`.
 
 ## If something is wrong
-Run `pai doctor` and send the `[FAIL]` lines to whoever gave you PAI. Leave out folder names if they show your name.
+Type `pai report` in a new terminal window, or open **Something went wrong?** at the bottom of TOM. You see the whole text first; after your yes it is copied and the page to send it opens. PAI sends nothing by itself.
+
+The report holds versions, settings, which checks passed and where in PAI's own program something broke. Your notes, chats, file and folder names, error messages and account names are not in it. In what you type yourself, PAI takes out keys, paths, mail addresses, long numbers and your account's name; look it over anyway, because everyone can read that page. It needs a free GitHub account.

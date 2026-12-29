@@ -2,18 +2,29 @@
 
 **Public beta.** PAI gives an AI agent your memory, hands on your computer and a way of working for whole jobs. Your memory is kept on your own computer.
 
-## New in 0.20.1 (Windows)
+## New in 0.38.0 (Windows)
+- **Install with one line.** Paste it into PowerShell and answer two questions. Nothing has to be unblocked, and it is also how you update.
+- **Tell us what broke, in two clicks.** `pai report`, or **Something went wrong?** at the bottom of TOM, makes a short text about the fault. None of your notes, chats, file names or folder names are in it, you see all of it first, and PAI sends nothing by itself.
+- **Two new kinds of work, fifteen in all.** A podcast episode counts as out only when a player that opens the feed plays it to the end. A price forecast is written down before the window opens, and scored afterwards.
+- **Fewer false alarms.** When Facebook or a shop shows a program less than it shows you, PAI no longer calls that a mistake; it asks for other proof. A scheduled post is looked at when its time has come.
+- **Looking and selling, closer to how people do it.** A limit for each thing you look for, offers a little over it shown with the difference, and prices from your own list.
+- **Work moves with you.** A job from a backup first looks whether a step already went out before it does it again, and the files it needs come along.
+- **Is it getting better?** `pai job week` shows for each kind of work how often it was right the first time, how long PAI kept the agent waiting, and whether this week beats the ones before or there are too few jobs to tell.
+- **Kinder to new and slow computers.** TOM waits for a computer that is still busy starting up, and starts from a PowerShell 7 window. If Windows stops a part of Claude's kit, PAI says so in plain words and names the other AIs.
+- **Going back is safer.** `pai update rollback` brings the version before back, and jobs it cannot read wait for the newer one instead of stopping the others.
+
+Our own trials so far, on one Windows 10 PC with made-up notes and jobs: an update from 0.20.1 was cut off half way, refused while PAI was at work, finished, taken back to 0.20.1 and done again, and then uninstalled and installed. Notes, talks, key, limits and begun jobs were there after every step. A fresh install took 24 seconds on a PC that had Python and a signed-in Codex, and 41 seconds after the first message there was an Excel table with the right total from four made-up files. Look at what it made before you send, post or pay.
+
+## What came with 0.20.1
 - **Use the plan you already pay for.** PAI can think with Codex on your ChatGPT plan or Grok on your Grok plan: no key and no cost per task, only the plan's own limits. Claude with your own API key still works. When one is used up in the middle of the work, another one you have used before goes on.
 - **Ready in minutes.** The install asks two things, who does the thinking and how far PAI may act, and opens TOM, the chat page, with example jobs to tap. It gets Codex or Grok for you, after your yes, and opens their sign-in.
 - **A talk has no length limit.** Every message, step and result stays word for word in a book on your computer. PAI looks things up there instead of shortening a long talk to a summary.
-- **Jobs with proof.** Thirteen kinds of work, from receipts and mail to posting on several channels and answering comments. PAI checks the result before it says done, and never repeats a step that already went out.
+- **Jobs with proof.** Many kinds of work, from receipts and mail to posting on several channels and answering comments. PAI checks the result before it says done, and never repeats a step that already went out.
 - **Your memory moves with you.** `pai backup` puts everything PAI knows into one file, with a password if you want; `pai restore` opens it on the next computer. Keys and sign-ins stay behind.
 - **One board for all your agents.** With `pai live on`, Claude Code, Codex and Grok follow the same wishes and hear who is working on which file.
 - **Plain words when something goes wrong.** No internet, a used-up plan, an expired sign-in, a file that is open in Excel: PAI says what happened and the one thing to do. Then say `go on`, and the work continues where it stopped.
 - **It says when it does not know.** When its book only has something similar, about another person, date or number, PAI is told so before it answers.
 - **Song reels and lessons.** `pai job reel` makes a short video in which each sung line gets its own frame, on your computer and for free. What went wrong in one job is noted and shown when the next one of that kind begins.
-
-Our own trials, from nothing on one Windows 10 PC that had Python and signed-in Codex and Grok, with four made-up files: PAI was installed in about half a minute, and about a minute after the first message (Codex 62 seconds, Grok 63) there was an Excel table with the right total. The shopping list among the receipts was left out, with the reason, and PAI had to ask nothing. Moving from 0.8.2 was tried too: cut off half way, back to 0.8.2, forth again, and uninstalled. Look at what it made before you send, post or pay.
 
 **What you need:** a Windows 10 or 11 PC, and one AI account to do the thinking. One is enough:
 - **ChatGPT Plus or higher.** PAI works through Codex, and OpenAI lists that program for Plus and up. On Free or Go it may not work.
@@ -26,7 +37,7 @@ irm https://raw.githubusercontent.com/tantanpq/PAI/main/get.ps1 | iex
 ```
 [What this line does](../get.ps1)
 
-**Or by hand:** download `PAI-0.20.1.zip` from [Releases](https://github.com/tantanpq/PAI/releases), extract it and double-click **Install PAI**. No admin rights. [Full guide](packages/installer/README.en.md) · [Tóm tắt tiếng Việt](packages/installer/README.vi.md)
+**Or by hand:** download `PAI-0.38.0.zip` from [Releases](https://github.com/tantanpq/PAI/releases), extract it and double-click **Install PAI**. No admin rights. [Full guide](packages/installer/README.en.md) · [Tóm tắt tiếng Việt](packages/installer/README.vi.md)
 
 **Your first job.** Put a few receipts, photos or PDFs, in your Downloads folder and tap the first example in TOM. Nothing at hand? The example about the late invoice needs no files.
 
@@ -89,6 +100,6 @@ CABINET_CLAIMREG_PATH="$PWD/vendor/claimreg.py" python -I -m unittest discover -
 python packages/link/tests/test_link.py
 ```
 
-The source in this folder is MIT licensed (see [LICENSE](LICENSE)). The 0.20.1 package is free to install and use; the parts that are new in it are not open source yet, and the pai-cp part (`app/cp/core`) is under the PolyForm Shield License 1.0.0, with its text in the package. Node.js and Playwright come under their own licenses, also in the package.
+The source in this folder is MIT licensed (see [LICENSE](LICENSE)). The 0.38.0 package is free to install and use; the parts that are new in it are not open source yet, and the pai-cp part (`app/cp/core`) is under the PolyForm Shield License 1.0.0, with its text in the package. Node.js and Playwright come under their own licenses, also in the package.
 
 The rest of the repository follows [LICENSE.md](../LICENSE.md).

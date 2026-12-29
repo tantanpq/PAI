@@ -27,8 +27,8 @@ body:
   - type: textarea
     id: report
     attributes:
-      label: "Lines that begin with [FAIL] from `pai doctor`"
-      description: "Only if you can: open a new terminal window and type `pai doctor`. Cut folder names out."
+      label: "PAI report"
+      description: "Only if you can: click Something went wrong? at the bottom of TOM, or type `pai report` in a new terminal window, and paste the text here. In 0.20.1 and before there is no report: then the lines of `pai doctor` that begin with [FAIL], without folder names."
       render: text
   - type: input
     id: version
