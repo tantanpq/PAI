@@ -1,8 +1,8 @@
 # Tries the published beta on a throwaway machine. See windows-trial.yml.
 param([ValidateSet("plain", "strict")][string]$How)
 $ErrorActionPreference = "Continue"
-$tag = "beta-v0.20.1"; $name = "PAI-0.20.1.zip"
-$sha = "0d1c07c6689b53dd39b2e17f617ce5d1022a2c7ad918ec50713e48e2233a3265"
+$tag = "beta-v0.38.0"; $name = "PAI-0.38.0.zip"
+$sha = "d8c4f5649f4f658a80ef48ffe6d92d285b03e6e5699d15ce6bc0e6b7736e8afd"
 $work = Join-Path $env:RUNNER_TEMP "trial-$How"
 New-Item -ItemType Directory -Force $work | Out-Null
 $ps51 = "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe"

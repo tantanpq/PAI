@@ -1,6 +1,6 @@
 # Try PAI on your Windows PC
 
-**Tell it what you need and it finishes the job:** receipts into an Excel table, a messy folder in order, a pile of mail into a list with drafted answers. Your memory stays on your computer. Public beta 0.20.1, free, no admin rights.
+**Tell it what you need and it finishes the job:** receipts into an Excel table, a messy folder in order, a pile of mail into a list with drafted answers. Your memory stays on your computer. Public beta 0.38.0, free, no admin rights.
 
 **What you need:** a Windows 10 or 11 PC, and one AI account to do the thinking. One is enough:
 - **ChatGPT Plus or higher.** PAI works through Codex, and OpenAI lists that program for Plus and up. On Free or Go it may not work.
@@ -14,7 +14,7 @@ irm https://raw.githubusercontent.com/tantanpq/PAI/main/get.ps1 | iex
 It takes the newest zip from our Releases page, checks that it arrived unchanged and starts the install ([read it first](get.ps1)). Then go on with the two questions in step 2.
 
 **Or by hand, three steps:**
-1. Download `PAI-0.20.1.zip` from [Releases](https://github.com/tantanpq/PAI/releases). Right-click it, choose **Extract all**, and open the `PAI` folder.
+1. Download `PAI-0.38.0.zip` from [Releases](https://github.com/tantanpq/PAI/releases). Right-click it, choose **Extract all**, and open the `PAI` folder.
 2. Double-click **Install PAI** and answer two questions: who does the thinking, and how far PAI may act.
 3. TOM, the chat page, opens in your browser. Say what you need, or tap an example.
 
@@ -84,7 +84,7 @@ PAI is exploring a different path: **user-owned continuity + evidence-backed wor
 | **Available now** | Context Economy | source-excerpt budgets, compact health views, tool-result envelopes, capability projections and repository-map selection | **0.1.0 SOURCE PACKAGE** |
 | **Available now** | W_Flow Core | provider-neutral replayable work-loop and state semantics | **0.1.0 PUBLIC_FOUNDATION** |
 | **Available now** | SimLab Core | deterministic synthetic verification and minimized counterexamples | **0.1.0 PUBLIC PILOT / PILOT_ONLY** (bounded synthetic public extract) |
-| **Public beta** | PAI Personal | user-owned continuity and productive assistance across long-running work | **[beta 0.20.1 for Windows](beta/README.md)**, not yet a supported product |
+| **Public beta** | PAI Personal | user-owned continuity and productive assistance across long-running work | **[beta 0.38.0 for Windows](beta/README.md)**, not yet a supported product |
 | **Building toward** | Zline Assurance | evidence-backed verification for AI-assisted engineering and operations (the public assurance line) | **direction only; no service readiness or internal-case result established here** |
 | **Longer horizon** | PAI Work / Group, domain intelligence, business capabilities, richer local execution | extend continuity and useful capability into shared and specialized work | **future / dependency-gated** |
 
